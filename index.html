@@ -333,7 +333,18 @@ body>header .orn-header-word{color:#fff;font-size:clamp(18px,4.8vw,22px);font-we
 .history-stat-note{color:#a8b8cd;font-size:11px;line-height:1.45;margin:10px 0 0}
 .history-stat-empty{padding:18px 4px;color:#c5d3e2;text-align:center;font-size:13px}
 @media(max-width:420px){#historyStatActions button{font-size:11px;gap:5px}#historyStatActions svg{width:18px;height:18px}.history-stat-plot{height:146px}}
-</style></head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
+</style>
+<style id="history-compact-v9">
+#historyStatsDialog{width:90vw!important;height:90dvh!important;max-width:90vw!important;max-height:90dvh!important;margin:auto;padding:18px!important;overflow-x:hidden;box-sizing:border-box}
+.history-stat-card{padding:10px 4px 6px;width:100%;box-sizing:border-box}
+.history-stat-scroll{overflow:hidden;padding:0;width:100%}
+.history-stat-bars,.history-stat-bars[data-kind=day]{width:100%;min-width:0;grid-auto-columns:minmax(0,1fr);gap:2px}
+.history-stat-plot{padding:0 1px;height:150px}
+.history-stat-fill{width:65%;max-width:40px}
+.history-stat-label,.history-stat-value{font-size:clamp(7px,2vw,11px)}
+@media(min-width:900px){#historyStatsDialog{width:min(90vw,1050px)!important;max-width:1050px!important}.map-transport-filters{left:6px!important;right:6px!important;width:auto!important;max-width:none!important;transform:none!important;box-sizing:border-box}}
+</style>
+</head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
     <div class="startup-splash-card">
       <div class="startup-slides" id="startupSlides">
         <img src="./ornicarlogo1.png" alt="Ornicar 1" class="startup-slide active">
@@ -742,22 +753,15 @@ function historyStatsHour(value){
  return +match[1];
 }
 function collectHistoryStats(rows,kind){
- const counts=new Map();let valid=0;
- if(kind==='hour')for(let h=0;h<24;h++)counts.set(String(h).padStart(2,'0')+'h',0);
+ const labels=kind==='day'?['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']:Array.from({length:12},(_,i)=>String(i*2).padStart(2,'0')+'–'+String(i*2+2).padStart(2,'0'));
+ const counts=labels.map(()=>0);let valid=0;
  for(const r of rows){
   const key=kind==='day'?historyStatsDateKey(r[0]):historyStatsHour(r[1]);
   if(key===null)continue;
-  const label=kind==='day'?key:String(key).padStart(2,'0')+'h';
-  counts.set(label,(counts.get(label)||0)+1);valid++;
+  const index=kind==='day'?(new Date(key+'T00:00:00Z').getUTCDay()+6)%7:Math.floor(key/2);
+  counts[index]++;valid++;
  }
- let entries=[...counts].sort((a,b)=>a[0].localeCompare(b[0])),completeDays=true;
- if(kind==='day'&&entries.length){
-  const first=Date.parse(entries[0][0]+'T00:00:00Z'),last=Date.parse(entries[entries.length-1][0]+'T00:00:00Z');
-  if((last-first)/86400000<=3660){
-   entries=[];for(let t=first;t<=last;t+=86400000){const key=new Date(t).toISOString().slice(0,10);entries.push([key,counts.get(key)||0]);}
-  }else completeDays=false;
- }
- return {entries,valid,completeDays};
+ return {entries:labels.map((label,i)=>[label,counts[i]]),valid};
 }
 let historyStatsKind='day';
 function openHistoryStats(kind){
@@ -773,15 +777,14 @@ function drawHistoryStats(resetScroll=false){
  const oldScroll=out.querySelector('.history-stat-scroll'),previous=oldScroll?.scrollLeft||0;
  if(!historicalRows){out.innerHTML='<div class="history-stat-empty">'+(historicalBusy?'Chargement de l’historique…':'Historique indisponible.')+'</div>';return;}
  if(!rows.length){out.innerHTML='<div class="history-stat-empty">Aucun signalement pour cette recherche.</div>';return;}
- const {entries,valid,completeDays}=collectHistoryStats(rows,historyStatsKind);
+ const {entries,valid}=collectHistoryStats(rows,historyStatsKind);
  if(!valid){out.innerHTML='<div class="history-stat-empty">Aucune '+(isDay?'date':'heure')+' valide pour ces signalements.</div>';return;}
  const max=Math.max(1,...entries.map(e=>e[1]));
  const fmt=new Intl.NumberFormat('fr-BE');
- const notes=[isDay?(completeDays?'Tous les jours de la période, y compris les jours sans signalement.':'Dates avec signalement sur la période.'):'Une colonne par heure, toutes les dates de la recherche confondues.'];
- notes.push('Faites défiler horizontalement pour voir toutes les colonnes.');
+ const notes=[isDay?'Totaux par jour de la semaine, toutes les dates confondues.':'Tranches de deux heures, toutes les dates confondues.'];
  if(valid<rows.length)notes.push(fmt.format(rows.length-valid)+' signalement(s) sans '+(isDay?'date':'heure')+' valide non représenté(s).');
- out.innerHTML='<div class="history-stat-total"><strong>'+fmt.format(valid)+'</strong><span>signalement'+(valid===1?'':'s')+' représenté'+(valid===1?'':'s')+'</span></div><div class="history-stat-card"><div class="history-stat-scroll" tabindex="0" aria-label="Histogramme défilable"><div class="history-stat-bars" data-kind="'+historyStatsKind+'" role="list">'+entries.map(([key,count])=>{
-  const label=isDay?historyDateLabel(key):key;
+ out.innerHTML='<div class="history-stat-total"><strong>'+fmt.format(valid)+'</strong><span>signalement'+(valid===1?'':'s')+' représenté'+(valid===1?'':'s')+'</span></div><div class="history-stat-card"><div class="history-stat-scroll" tabindex="0" aria-label="Histogramme"><div class="history-stat-bars" data-kind="'+historyStatsKind+'" role="list">'+entries.map(([key,count])=>{
+  const label=key;
   const title=label+' : '+count+' signalement'+(count===1?'':'s');
   return '<div class="history-stat-bar" role="listitem" aria-label="'+esc(title)+'" title="'+esc(title)+'"><div class="history-stat-plot"><div class="history-stat-fill" style="--bar-height:'+(count/max*84)+'%"><span class="history-stat-value">'+count+'</span></div></div><span class="history-stat-label">'+esc(label)+'</span></div>';
  }).join('')+'</div></div><p class="history-stat-note">'+esc(notes.join(' '))+'</p></div>';
