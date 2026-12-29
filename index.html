@@ -847,6 +847,18 @@ a:focus-visible{outline:2px solid var(--orn-focus);outline-offset:1px;border-rad
 #networkPopup .station-info-back{width:100%;margin:0}
 </style>
 <style id="orn-auth-home-close">#panel:has(.orn-auth-home)>#close.orn-close-icon{display:none!important}</style>
+<style id="orn-auth-verification-overlay">
+#ornAuthVerification{width:min(380px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:85dvh;box-sizing:border-box;padding:20px;border:1px solid #496078;border-radius:20px;background:#172a3d;color:#f6f8fc;box-shadow:0 18px 60px #07162580;overflow:auto;overscroll-behavior:contain}
+#ornAuthVerification::backdrop{background:#0b1c2b9c;backdrop-filter:blur(3px)}
+#ornAuthVerification h2{color:#fff;font-size:var(--orn-type-heading,19px);margin:0 0 8px;line-height:1.3}
+#ornAuthVerificationMessage{color:#dfebf6;font-size:var(--orn-type-body,14px);line-height:1.5;margin:0 0 12px;overflow-wrap:anywhere}
+#ornAuthVerificationMessage a{color:#ffb77f}
+#ornAuthVerification #authCaptchaBox{width:100%;margin:0 0 12px;padding:0!important;border:0;background:transparent!important;min-height:0;display:flex;justify-content:center;align-items:center}
+#ornAuthVerification #authCaptchaBox[hidden]{display:none!important}
+#ornAuthVerificationCancel{width:100%;min-height:44px;margin:0;border-radius:12px}
+#ornAuthVerificationCancel[hidden]{display:none!important}
+@media(max-width:350px){#ornAuthVerification{padding:14px}}
+</style>
 </head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
     <div class="startup-splash-card">
       <div class="startup-slides" id="startupSlides">
@@ -1096,8 +1108,8 @@ canvas.addEventListener('keydown',e=>{if(['+','=','-','ArrowLeft','ArrowRight','
 if(window.ResizeObserver)new ResizeObserver(resize).observe(network);else window.addEventListener('resize',resize);
 resize();refreshTransportFilters();
 
-function open(html){closePopup();$('content').innerHTML=html;if(!$('panel').open)$('panel').showModal()}$('close').onclick=()=>$('panel').close();let authSession=null;let authWidget=null;let authCaptcha='';
-function clearAuthWidget(){if(authWidget!==null&&window.turnstile){try{turnstile.remove(authWidget)}catch(e){}authWidget=null;}authCaptcha='';}
+function open(html){closePopup();$('content').innerHTML=html;if(!$('panel').open)$('panel').showModal()}$('close').onclick=()=>$('panel').close();let authSession=null;let authVerification=null;
+function clearAuthWidget(){const run=authVerification;if(!run)return;authVerification=null;run.cleanup();if(run.modal.open)run.modal.close();run.modal.remove();}
 // A remembered-device key is stored non-extractably in IndexedDB.
 // No PIN, raw access token or recoverable HMAC secret is persisted.
 let authGeneration=0,rememberRestore=null;
@@ -1229,11 +1241,79 @@ function showTimedConfirmation(title,message){
  d.showModal();d.ornTimer=setTimeout(()=>{if(d.open)d.close();},5000);
 }
 function turnstileSize(box){return box.clientWidth<300?'compact':'flexible';}
+// Authentication verification is opened only by an explicit form submission.
+function authVerificationDialog(button,title,message,challenge=false){
+ clearAuthWidget();
+ const modal=document.createElement('dialog');
+ modal.id='ornAuthVerification';
+ modal.setAttribute('aria-labelledby','ornAuthVerificationTitle');
+ modal.setAttribute('aria-describedby','ornAuthVerificationMessage');
+ modal.innerHTML='<h2 id="ornAuthVerificationTitle"></h2><p id="ornAuthVerificationMessage" role="status" aria-live="polite"></p><div id="authCaptchaBox" hidden></div><button id="ornAuthVerificationCancel" type="button"></button>';
+ document.body.append(modal);
+ const heading=modal.querySelector('h2'),status=modal.querySelector('p'),box=modal.querySelector('#authCaptchaBox'),cancel=modal.querySelector('button');
+ const run={modal,heading,status,box,cancel,widget:null,timer:null,sending:false,button,cleaned:false,cleanup(){
+  if(run.cleaned)return;run.cleaned=true;clearInterval(run.timer);run.timer=null;
+  if(run.widget!==null&&window.turnstile){try{turnstile.remove(run.widget)}catch(e){}run.widget=null;}
+  if(button?.isConnected)button.disabled=false;
+ }};
+ authVerification=run;
+ heading.textContent=title;showAuthMessage(status,message);
+ box.hidden=!challenge;cancel.textContent=challenge?'Annuler':'Fermer';
+ if(button)button.disabled=true;
+ cancel.onclick=()=>{if(!run.sending)modal.close();};
+ modal.oncancel=e=>{if(run.sending)e.preventDefault();};
+ modal.onclose=()=>{run.cleanup();if(authVerification===run)authVerification=null;modal.remove();};
+ modal.showModal();
+ return run;
+}
+function showAuthFormMessage(button,message){authVerificationDialog(button,'Vérifiez vos informations',message);}
+function startAuthVerification({register,pseudo,pin,wanted,button}){
+ if(authVerification)return;
+ const run=authVerificationDialog(button,'Vérification de sécurité','Complétez la vérification pour continuer.',true);
+ const {modal,heading,status,box,cancel}=run;
+ const current=()=>authVerification===run&&modal.open;
+ function detachWidget(){if(run.widget!==null&&window.turnstile){try{turnstile.remove(run.widget)}catch(e){}run.widget=null;}box.hidden=true;}
+ function fail(message){if(!current())return;run.sending=false;clearInterval(run.timer);run.timer=null;detachWidget();heading.textContent='Vérification impossible';showAuthMessage(status,message);cancel.hidden=false;cancel.textContent='Fermer';}
+ async function verified(token){
+  if(!current()||run.sending||!token)return;
+  run.sending=true;cancel.hidden=true;box.hidden=true;heading.textContent=register?'Envoi de la demande':'Identification';showAuthMessage(status,'Validation en cours…');
+  try{
+   const j=await authRequest(register?'registerUser':'loginUser',{pseudo,pin,token});
+   if(!current())return;
+   if(register){clearAuthWidget();if($('panel').open)$('panel').close();showTimedConfirmation('Demande envoyée',pendingAccountMessage);return;}
+   const generation=++authGeneration;acceptAuth(j);
+   await setOrnRemember(wanted);const remembered=wanted?await rememberLoginDevice(j):false;
+   if(generation!==authGeneration||!current()){try{await rememberStore('delete');}catch(e){}if(current())fail('La session a changé. Veuillez vous identifier à nouveau.');return;}
+   clearAuthWidget();if($('panel').open)$('panel').close();ornEnterPlatform();
+   if(wanted&&!remembered)showTimedConfirmation('Connexion réussie','Ce navigateur ne permet pas de mémoriser la connexion. Vous devrez vous identifier à votre prochaine visite.');
+  }catch(err){
+   if(!current())return;
+   if(String(err.message).startsWith('La vérification de votre compte est en cours')){clearAuthWidget();if($('panel').open)$('panel').close();showTimedConfirmation('Compte en attente',pendingAccountMessage);}
+   else fail(err.message==='Action inconnue'?'Service utilisateurs pas encore configuré.':String(err.message||'La vérification a échoué. Veuillez réessayer.'));
+  }
+ }
+ function mount(){
+  if(!current())return;
+  try{
+   const id=turnstile.render(box,{sitekey:'0x4AAAAAAG001zpAH6mJnb7W',theme:'dark',appearance:'always',size:turnstileSize(box),action:register?'register':'login',callback:verified,'expired-callback':()=>{if(!run.sending)fail('La vérification a expiré. Veuillez réessayer.');},'error-callback':()=>{if(!run.sending)fail('La vérification a échoué. Veuillez réessayer.');}});
+   if(current()&&!box.hidden)run.widget=id;else if(current()&&run.sending)run.widget=id;else try{turnstile.remove(id)}catch(e){}
+  }catch(e){fail('La vérification est indisponible. Veuillez réessayer.');}
+ }
+ loadOrnTurnstile();
+ if(window.turnstile)mount();else{let attempts=0;run.timer=setInterval(()=>{if(!current()){clearInterval(run.timer);run.timer=null;}else if(window.turnstile){clearInterval(run.timer);run.timer=null;mount();}else if(++attempts>=40)fail('La vérification est indisponible. Veuillez réessayer.');},250);}
+}
 async function profileView(mode='home'){clearAuthWidget();
  if(mode!=='register'&&mode!=='login'&&!activeAuth())await restoreAuth();
  if(activeAuth()){ornEnterPlatform();showProfileDrawer();return;}
  if(mode!=='register'&&mode!=='login'){open(`<div class="login-shell orn-auth-home"><div class="login-mark"><img class="orn-auth-logo" src="./ornicarlog.png" alt=""><span class="orn-welcome-word">Ornicar</span></div><div class="orn-auth-home-actions"><button class="orn-auth-button primary" id="registerUser" type="button"><svg class="orn-auth-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20v-1.6c0-3.1 2.8-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M18 7v7m-3.5-3.5h7"/></svg><span>S’inscrire</span><svg class="orn-auth-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="orn-auth-button" id="identifyUser" type="button"><svg class="orn-auth-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6M3 12h12m-5-5 5 5-5 5"/></svg><span>S’identifier</span><svg class="orn-auth-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><a id="guestLogin" class="orn-guest-link" href="#">Continuer sans compte</a><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div>`);$('registerUser').onclick=()=>profileView('register');$('identifyUser').onclick=()=>profileView('login');$('guestLogin').onclick=e=>{e.preventDefault();$('panel').close();ornEnterPlatform();};return;}
- const register=mode==='register';loadOrnTurnstile();open(`<div class="login-shell"><div class="login-mark"><img class="orn-auth-logo" src="./ornicarlog.png" alt="Ornicar"></div><h2>${register?'Inscription':'Identification'}</h2><form id="ornAuthForm"><label for="ornPseudo">Pseudo</label><input id="ornPseudo" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_\\-]{4,20}" autocomplete="username" placeholder="Votre pseudo"><label for="ornPin">Code PIN personnel</label><input id="ornPin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" required autocomplete="${register?'new-password':'current-password'}" placeholder="6 à 12 chiffres">${register?'<label class="orn-legal-check"><input id="ornTermsAccept" type="checkbox" required> <span>J’accepte les conditions d’utilisation et reconnais avoir pris connaissance de la politique de confidentialité.</span></label>':'<label class="orn-legal-check"><input id="ornRememberLogin" type="checkbox" '+(ornRememberAllowed()?'checked':'')+'> <span>Mémoriser ma connexion sur cet appareil (facultatif)</span></label>'}<div id="authCaptchaBox"></div><button class="orn-auth-button primary" type="submit">${register?'Envoyer la demande':'Valider'}</button><small id="loginStatus" role="status" aria-live="polite"></small></form><button class="orn-auth-button" id="authBack" type="button">Retour</button><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div>`);$('authBack').onclick=()=>profileView();let tries=0;const mountAuth=()=>{const box=$('authCaptchaBox');if(!box||!$('panel').open)return;if(!window.turnstile){if(++tries<40)setTimeout(mountAuth,250);else $('loginStatus').textContent='Vérification indisponible. Rechargez la page.';return;}authWidget=turnstile.render(box,{sitekey:'0x4AAAAAAG001zpAH6mJnb7W',theme:'dark',appearance:'always',size:turnstileSize(box),action:register?'register':'login',callback:t=>authCaptcha=t,'expired-callback':()=>authCaptcha='','error-callback':()=>authCaptcha=''});};mountAuth();$('ornAuthForm').onsubmit=async e=>{e.preventDefault();const pseudo=$('ornPseudo').value.trim(),pin=$('ornPin').value,status=$('loginStatus'),button=e.currentTarget.querySelector('button[type=submit]');if(!/^[A-Za-z0-9_-]{4,20}$/.test(pseudo)||/admin|ornicar|stib|fuck|putain|connard|salope|merde/i.test(pseudo)){status.textContent='Pseudo non autorisé.';return;}if(!authCaptcha){status.textContent='Veuillez compléter le CAPTCHA.';return;}button.disabled=true;status.textContent='Vérification…';try{const j=await authRequest(register?'registerUser':'loginUser',{pseudo,pin,token:authCaptcha});if(register){clearAuthWidget();if($('panel').open)$('panel').close();showTimedConfirmation('Demande envoyée',pendingAccountMessage);return;}const generation=++authGeneration;acceptAuth(j);const wanted=!!$('ornRememberLogin')?.checked;await setOrnRemember(wanted);const remembered=wanted?await rememberLoginDevice(j):false;if(generation!==authGeneration){try{await rememberStore('delete');}catch(e){}return;}$('panel').close();ornEnterPlatform();if(wanted&&!remembered)showTimedConfirmation('Connexion réussie','Ce navigateur ne permet pas de mémoriser la connexion. Vous devrez vous identifier à votre prochaine visite.');}catch(err){if(String(err.message).startsWith('La vérification de votre compte est en cours')){clearAuthWidget();if($('panel').open)$('panel').close();showTimedConfirmation('Compte en attente',pendingAccountMessage);}else showAuthMessage(status,err.message==='Action inconnue'?'Service utilisateurs pas encore configuré.':err.message);}finally{button.disabled=false;authCaptcha='';if(authWidget!==null&&window.turnstile)try{turnstile.reset(authWidget)}catch(e){}}};
+ const register=mode==='register';open(`<div class="login-shell"><div class="login-mark"><img class="orn-auth-logo" src="./ornicarlog.png" alt="Ornicar"></div><h2>${register?'Inscription':'Identification'}</h2><form id="ornAuthForm" novalidate><label for="ornPseudo">Pseudo</label><input id="ornPseudo" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_\\-]{4,20}" autocomplete="username" placeholder="Votre pseudo"><label for="ornPin">Code PIN personnel</label><input id="ornPin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" required autocomplete="${register?'new-password':'current-password'}" placeholder="6 à 12 chiffres">${register?'<label class="orn-legal-check"><input id="ornTermsAccept" type="checkbox" required> <span>J’accepte les conditions d’utilisation et reconnais avoir pris connaissance de la politique de confidentialité.</span></label>':'<label class="orn-legal-check"><input id="ornRememberLogin" type="checkbox" '+(ornRememberAllowed()?'checked':'')+'> <span>Mémoriser ma connexion sur cet appareil (facultatif)</span></label>'}<button class="orn-auth-button primary" type="submit">${register?'Envoyer la demande':'Valider'}</button></form><button class="orn-auth-button" id="authBack" type="button">Retour</button><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div>`);$('authBack').onclick=()=>profileView();$('ornAuthForm').onsubmit=e=>{
+ e.preventDefault();if(authVerification)return;
+ const pseudoField=$('ornPseudo'),pseudo=pseudoField.value.trim(),pin=$('ornPin').value,button=e.currentTarget.querySelector('button[type=submit]');
+ if(pseudoField.value!==pseudo||!/^[A-Za-z0-9_-]{4,20}$/.test(pseudo)||/admin|ornicar|stib|fuck|putain|connard|salope|merde/i.test(pseudo)){showAuthFormMessage(button,'Pseudo non autorisé. Utilisez entre 4 et 20 lettres, chiffres, tirets ou underscores.');return;}
+ if(!/^[0-9]{6,12}$/.test(pin)){showAuthFormMessage(button,'Votre code PIN doit contenir entre 6 et 12 chiffres.');return;}
+ if(register&&!$('ornTermsAccept')?.checked){showAuthFormMessage(button,'Veuillez accepter les conditions d’utilisation et la politique de confidentialité.');return;}
+ startAuthVerification({register,pseudo,pin,wanted:!register&&!!$('ornRememberLogin')?.checked,button});
+};
 }
 $('profileBtn').onclick=profileView;const contributionDirections=GTFS_DIRECTIONS;
 
@@ -1249,10 +1329,10 @@ async function verifyContribution(d){
  modal.showModal();
  function cleanup(){if(verificationWidget!==null&&window.turnstile){try{turnstile.remove(verificationWidget);}catch(e){}verificationWidget=null;}}
  modal.oncancel=e=>{if(sending)e.preventDefault();};modal.onclose=()=>{cleanup();clearTimeout(closeTimer);if(finished&&$('panel').open)$('panel').close();};cancel.onclick=()=>{if(!sending)modal.close();};
- function fail(message){sending=false;msg.textContent=message;cancel.hidden=false;cancel.textContent='Fermer';cleanup();}
+ function fail(message){sending=false;msg.textContent=message;cancel.hidden=false;cancel.textContent='Fermer';cleanup();box.hidden=true;}
  function mount(){if(!modal.open)return;if(!window.turnstile){fail('La vérification est indisponible. Veuillez réessayer.');return;}
  try{verificationWidget=turnstile.render(box,{sitekey:'0x4AAAAAAG001zpAH6mJnb7W',theme:'dark',appearance:'always',size:turnstileSize(box),action:'contribution',callback:async token=>{
- if(sending||finished||!modal.open)return;sending=true;cancel.hidden=true;msg.textContent='Envoi de votre contribution…';
+ if(sending||finished||!modal.open)return;sending=true;cancel.hidden=true;box.hidden=true;msg.textContent='Envoi de votre contribution…';
  try{const result=await ornicarRpc('submitServiceReport',{station:d.station[0],destination:d.direction,category:({'À bord':'Accessibilité','Intérieur':'Propreté','Extérieur':'Information voyageurs','Autours':'Équipement','Autre':'Retard'})[d.location]||d.location,sessionToken:authSession?.token||'',token});if(result.ok!==true||!result.ref)throw Error('not confirmed');finished=true;sending=false;cleanup();box.hidden=true;$('verifyTitle').textContent='Signalement reçu';modal.classList.add('orn-verify-success');msg.textContent='Merci pour votre signalement. Il sera pris en compte dans les plus brefs délais.';refreshApprovedAlerts();cancel.hidden=false;cancel.textContent='Fermer';cancel.onclick=()=>modal.close();closeTimer=setTimeout(()=>{if(modal.open)modal.close();},5000);}catch(e){fail('Impossible de confirmer la réception. Veuillez vérifier avant de renouveler votre envoi.');}
  },'error-callback':()=>{if(!sending&&!finished)fail('La vérification a échoué. Veuillez réessayer.');},'expired-callback':()=>{if(!sending&&!finished)fail('La vérification a expiré. Veuillez réessayer.');}});}catch(e){fail('La vérification est indisponible.');}}
  loadOrnTurnstile();if(window.turnstile)mount();else{let attempts=0;const timer=setInterval(()=>{if(!modal.open||++attempts>40){clearInterval(timer);if(modal.open)fail('La vérification est indisponible.');}else if(window.turnstile){clearInterval(timer);mount();}},250);}
