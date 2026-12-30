@@ -881,6 +881,15 @@ a:focus-visible{outline:2px solid var(--orn-focus);outline-offset:1px;border-rad
 #networkAlerts .alert-body:not(:has(.service-alert-row)){padding:10px 12px}
 @media(max-width:350px){#networkAlerts summary{gap:5px;padding:8px 9px}#networkAlerts .alert-body{padding:2px 9px}#networkAlerts .service-alert-row{grid-template-columns:34px minmax(0,1fr) max-content;gap:5px}#networkAlerts .service-alert-weather .rain-reading{font-size:14px;gap:3px}#networkAlerts .service-alert-weather .rain-weather-icon{width:21px;font-size:17px}#networkAlerts .service-alert-heading{font-size:12px}}
 </style>
+<style id="orn-house-ad-style">
+/* Keep the existing ad locations and 5:1 artwork, without cropping or extra labels. */
+#ornSponsor[data-orn-house-ad]{--orn-house-width:min(var(--orn-nav-w,100vw),450px,calc(100vw - 12px));width:var(--orn-house-width);height:auto;aspect-ratio:5/1;padding:0;border:0;background:transparent;border-radius:10px}
+.orn-inline-ad[data-orn-house-ad],#content .orn-uniform-ad[data-orn-house-ad],#panel:has(#historyResults) .orn-inline-ad[data-orn-house-ad]{padding:0;border:0;background:transparent;min-height:0;overflow:hidden}
+.orn-house-link{display:block;width:100%;max-width:450px;margin:0 auto;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;line-height:0;min-height:0;box-shadow:none}
+.orn-house-link:focus-visible{outline:2px solid #ffac6a;outline-offset:-3px}
+.orn-house-image{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:contain;border-radius:10px}
+body:has(#ornSponsor[data-orn-house-ad]:not([hidden])){padding-bottom:calc(32px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px + min(90px,calc((100vw - 12px) / 5)) + var(--orn-nav-extra,0px))!important}
+</style>
 </head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
     <div class="startup-splash-card">
       <div class="startup-slides" id="startupSlides">
@@ -1594,12 +1603,29 @@ function manualWeatherRow(s,near=false){return `<div class="card station-row arc
    européen Google Privacy & messaging avant de mettre googleCmpPublished à true.
    Dans AdSense, activer uniquement le format Vignette (Auto ads).
    Le bandeau sponsor fixe est indépendant d’AdSense : ne pas y placer d’unité Google. */
-const ORN_ADS = Object.freeze({publisherId:'ca-pub-2962551725568191',googleCmpPublished:false,displaySlots:Object.freeze({archive:'8044807557',history:'8939086825',statistics:'8037068698',tripResult:'7001666113'})});
+// Mode bêta : passer à 'google' uniquement après validation AdSense et publication de la CMP.
+const ORN_ADS = Object.freeze({mode:'house',publisherId:'ca-pub-2962551725568191',googleCmpPublished:false,displaySlots:Object.freeze({archive:'8044807557',history:'8939086825',statistics:'8037068698',tripResult:'7001666113'})});
 let ornAdsScriptStarted=false,ornAdsEntered=false,ornAdsWaiting=false,ornAdsReady=false;
 const ornInlineRequested=new Set();
 let ornInlineObserver=null;
+// Five original 5:1 banners, served only from this website. The starting offset
+// varies per page load; each placement remains stable during the visit.
+const ORN_HOUSE_ADS=Object.freeze(['ornicar-publicite-01.webp','ornicar-publicite-02.webp','ornicar-publicite-03.webp','ornicar-publicite-04.webp','ornicar-publicite-05.webp']);
+const ORN_HOUSE_KEYS=Object.freeze(['home','archive','history','statistics','tripResult']);
+const ornHouseOffset=Math.floor(Math.random()*ORN_HOUSE_ADS.length);
+function ornRenderHouseAd(el,key){
+ if(!el)return;
+ const index=ORN_HOUSE_KEYS.indexOf(key);if(index<0)return;
+ const src=ORN_HOUSE_ADS[(index+ornHouseOffset)%ORN_HOUSE_ADS.length];
+ if(el.dataset.ornHouseAd===src&&el.querySelector('img.orn-house-image')){el.hidden=false;return;}
+ const button=document.createElement('button');button.type='button';button.className='orn-house-link';button.setAttribute('aria-label','Publicité Ornicar — consulter la météo');
+ const img=document.createElement('img');img.className='orn-house-image';img.width=900;img.height=180;img.alt='Ornicar — consulter la météo';img.decoding='async';
+ img.addEventListener('error',()=>{if(el.dataset.ornHouseAd===src){el.hidden=true;delete el.dataset.ornHouseAd;el.replaceChildren();}},{once:true});
+ button.addEventListener('click',()=>{const stats=document.getElementById('historyStatsDialog');if(stats?.open)stats.close();const archiveSearch=document.getElementById('archiveSearch');if(archiveSearch&&document.getElementById('panel')?.open){archiveSearch.focus();return;}document.querySelector('nav [data-view="archive"]')?.click();});
+ button.append(img);el.replaceChildren(button);el.dataset.ornHouseAd=src;el.hidden=false;img.src=src;
+}
 function ornGoogleAdsConfigured(){
- return /^ca-pub-\d{16}$/.test(ORN_ADS.publisherId)&&ORN_ADS.googleCmpPublished===true;
+ return ORN_ADS.mode==='google'&&/^ca-pub-\d{16}$/.test(ORN_ADS.publisherId)&&ORN_ADS.googleCmpPublished===true;
 }
 function ornLoadGoogleAds(){
  if(!ornAdsEntered||ornAdsScriptStarted||!ornGoogleAdsConfigured())return;
@@ -1644,6 +1670,7 @@ function ornInlinePlacement(key,eligible){
   if(el.dataset.requested==='true'){el.replaceChildren();delete el.dataset.requested;}
   el.hidden=true;ornInlineObserver?.unobserve(el);delete el.dataset.observed;return;
  }
+ if(ORN_ADS.mode==='house'){ornRenderHouseAd(el,key);return;}
  if(el.dataset.requested==='true')return;
  if(ornInlineRequested.has(key)){el.hidden=true;return;}
  const slot=ORN_ADS.displaySlots[key];
@@ -1671,7 +1698,7 @@ function ornEnterPlatform(){
   ornAdsEntered=true;
   try{sessionStorage.setItem('ornicarAdsEntry','1');}catch(e){}
    const sponsor=document.getElementById('ornSponsor');
-   if(sponsor)sponsor.hidden=false;
+   if(sponsor){if(ORN_ADS.mode==='house')ornRenderHouseAd(sponsor,'home');else sponsor.hidden=false;}
  }
  setTimeout(ornLoadGoogleAds,0);
 }
