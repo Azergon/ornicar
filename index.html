@@ -1770,26 +1770,24 @@ function alertState(a,now){
  return {state:'active',remaining,ratio:remaining/ORN_ALERT_DURATION,label:minutes+' min '+ss+' s'};
 }
 function latestServiceAlerts(d){
- // recentAlerts is the preferred API contract: only previously published records, including completed ones.
- // Legacy alerts is an approved-only feed: never infer a missing record's final status.
- const recent=Array.isArray(d.recentAlerts),source=recent?d.recentAlerts:d.alerts;
+ // The new server contract returns every public alert registered today in Brussels.
+ // It preserves sheet insertion order (new records are inserted at row 2).
+ const daily=Array.isArray(d.dailyAlerts),recent=Array.isArray(d.recentAlerts),source=daily?d.dailyAlerts:recent?d.recentAlerts:d.alerts;
  if(!Array.isArray(source))throw Error('Réponse invalide');
  const seen=new Set(),rows=[];
  for(const a of source){
   if(!a||typeof a!=='object'||Array.isArray(a))continue;
   const status=approvedServiceStatus(a),start=alertStart(a);
-  const active=['VALIDE','EN_COURS'].includes(status)||(!recent&&status==='');
+  const active=['VALIDE','EN_COURS'].includes(status)||(!daily&&!recent&&status==='');
   const ended=['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(status);
-  // A NON row never published/approved must not become public.
-  if(!active&&!(ended&&(recent||start!==null||alertDeadline(a)!==null)))continue;
+  if(!active&&!(ended&&(daily||recent||start!==null||alertDeadline(a)!==null)))continue;
   const ref=String(a.ref??a.id??'').trim();
   if(ref&&seen.has(ref))continue;
   if(ref)seen.add(ref);
   rows.push(a);
  }
- // If timestamps are absent, preserve the server's declared newest-first order.
- if(rows.every(a=>alertStart(a)!==null))rows.sort((a,b)=>alertStart(b)-alertStart(a));
- return {rows:rows.slice(0,5),complete:recent||rows.some(a=>['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(approvedServiceStatus(a)))};
+ // Never sort by validation date: it is not the registration order.
+ return {rows,complete:daily};
 }
 function serviceAlertCard(a){
  const station=String(a.station||'').trim()||'Station non précisée';
@@ -1850,7 +1848,7 @@ async function refreshApprovedAlerts(){
   });
   body.replaceChildren(...next);serviceAlertRows=next;serviceAlertsAvailable=true;
   if(!next.length){const empty=document.createElement('div');empty.textContent='Aucune alerte de service disponible.';body.append(empty);}
-  if(!serviceAlertHistoryComplete){const info=document.createElement('div');info.className='service-alert-notice';info.textContent='Historique des alertes terminées non fourni par le serveur.';body.append(info);}
+  if(!serviceAlertHistoryComplete){const info=document.createElement('div');info.className='service-alert-notice';info.textContent='Historique de la journée non fourni par le serveur.';body.append(info);}
   tickServiceAlerts();
  }catch(e){if(request!==approvedAlertsRequest)return;
   // Never claim cached data are current after a failed refresh.
