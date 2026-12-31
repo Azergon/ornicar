@@ -1364,7 +1364,7 @@ async function verifyContribution(d){
  function mount(){if(!modal.open)return;if(!window.turnstile){fail('La vérification est indisponible. Veuillez réessayer.');return;}
  try{verificationWidget=turnstile.render(box,{sitekey:'0x4AAAAAAG001zpAH6mJnb7W',theme:'dark',appearance:'always',size:turnstileSize(box),action:'contribution',callback:async token=>{
  if(sending||finished||!modal.open)return;sending=true;cancel.hidden=true;box.hidden=true;msg.textContent='Envoi de votre contribution…';
- try{const result=await ornicarRpc('submitServiceReport',{station:d.station[0],destination:d.direction,category:({'À bord':'Accessibilité','Intérieur':'Propreté','Extérieur':'Information voyageurs','Autours':'Équipement','Autre':'Retard'})[d.location]||d.location,sessionToken:authSession?.token||'',token});if(result.ok!==true||!result.ref)throw Error('not confirmed');finished=true;sending=false;cleanup();box.hidden=true;$('verifyTitle').textContent='Signalement reçu';modal.classList.add('orn-verify-success');msg.textContent='Merci pour votre signalement. Il sera pris en compte dans les plus brefs délais.';refreshApprovedAlerts();cancel.hidden=false;cancel.textContent='Fermer';cancel.onclick=()=>modal.close();closeTimer=setTimeout(()=>{if(modal.open)modal.close();},5000);}catch(e){fail('Impossible de confirmer la réception. Veuillez vérifier avant de renouveler votre envoi.');}
+ try{const result=await ornicarRpc('submitServiceReport',{station:d.station[0],destination:d.direction,category:d.location,sessionToken:authSession?.token||'',token});if(result.ok!==true||!result.ref)throw Error('not confirmed');finished=true;sending=false;cleanup();box.hidden=true;$('verifyTitle').textContent='Signalement reçu';modal.classList.add('orn-verify-success');msg.textContent='Merci pour votre signalement. Il sera pris en compte dans les plus brefs délais.';refreshApprovedAlerts();cancel.hidden=false;cancel.textContent='Fermer';cancel.onclick=()=>modal.close();closeTimer=setTimeout(()=>{if(modal.open)modal.close();},5000);}catch(e){fail('Impossible de confirmer la réception. Veuillez vérifier avant de renouveler votre envoi.');}
  },'error-callback':()=>{if(!sending&&!finished)fail('La vérification a échoué. Veuillez réessayer.');},'expired-callback':()=>{if(!sending&&!finished)fail('La vérification a expiré. Veuillez réessayer.');}});}catch(e){fail('La vérification est indisponible.');}}
  loadOrnTurnstile();if(window.turnstile)mount();else{let attempts=0;const timer=setInterval(()=>{if(!modal.open||++attempts>40){clearInterval(timer);if(modal.open)fail('La vérification est indisponible.');}else if(window.turnstile){clearInterval(timer);mount();}},250);}
 }
@@ -1377,7 +1377,7 @@ async function report(initial=null){
  function render(){
  const headings=['Sélectionner une station','Direction','Détails','Validation'];
  let body='';
- if(step===0)body=`<button id="cgps" class="position-card" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Ma position GPS</button><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>Stations à proximité</h3><div id="cnear"></div></section><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Toutes les stations</h3><input id="cq" placeholder="Rechercher une station…"><div id="clist"></div></section>`;
+ if(step===0)body=`<section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>Stations à proximité</h3><div id="cnear"></div></section><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Toutes les stations</h3><input id="cq" placeholder="Rechercher une station…"><div id="clist"></div></section>`;
  
  if(step===1)body=`<p>${esc(d.station[0])}</p><div class="cwchoices">${([...new Set(Object.values(contributionDirections[d.station[0]]||{}).flat())].filter(Boolean).length?[...new Set(Object.values(contributionDirections[d.station[0]]||{}).flat())].filter(Boolean):['Direction non renseignée']).map(l=>`<button data-dir="${esc(l)}" aria-pressed="${d.direction===l}">${esc(l)}</button>`).join('')}</div>`;
  if(step===2)body=`<div class="cwchoices">${locations.map(x=>`<button data-loc="${esc(x)}" aria-pressed="${d.location===x}">${esc(x)}</button>`).join('')}</div>`;
@@ -1385,7 +1385,7 @@ async function report(initial=null){
  open(`<div class="cw"><div class="cwsteps">${headings.map((_,i)=>`<span class="${i<=step?'on':''}">${i+1}</span>`).join('')}</div><h2 class="cw-stage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z','M4 12h16m-6-6 6 6-6 6','M4 4h16v16H4zM8 12h8','M5 12l4 4L19 6'][step]}"/></svg>${headings[step]}</h2><div class="cw-scroll">${step===0?body:`<section class="orn-group">${body}</section>`}</div><p id="cerr" role="alert"></p><div class="cwactions">${step?'<button id="cback">Retour</button>':''}<button class="primary" id="cnext">${step===3?'Valider':'Suivant'}</button></div></div>`);
  const valid=()=>[!!d.station,!!d.direction,!!d.location,!!$('cconfirm')?.checked][step];const update=()=>{$('cnext').disabled=!valid()};
  const choose=(el,attr,fn)=>el.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{fn(b.getAttribute(attr));render()});
- if(step===0){const rows=(arr,near=false)=>arr.map(s=>`<button class="cwstation" data-cstop="${rawStops.indexOf(s)}" aria-pressed="${d.station===s}"><span class="cwstation-top"><strong>${esc(s[0])}</strong></span></button>`).join('');const bind=el=>choose(el,'data-cstop',i=>{if(d.station!==rawStops[+i]){d.station=rawStops[+i];d.line='';d.direction=''}});const list=()=>{if(!$('clist'))return;$('clist').innerHTML=rows(rawStops.filter(s=>s[0].toLowerCase().includes($('cq').value.toLowerCase())));bind($('clist'))};const near=()=>{if(!$('cnear'))return;$('cnear').innerHTML=userPosition?rows([...rawStops].sort((a,b)=>distance(a)-distance(b)).slice(0,3),true):'<small>Activez le GPS pour afficher les stations proches.</small>';bind($('cnear'))};$('cq').oninput=list;list();near();bindPositionButton($('cgps'),$('cnear'),near);}
+ if(step===0){const rows=(arr,near=false)=>arr.map(s=>`<button class="cwstation" data-cstop="${rawStops.indexOf(s)}" aria-pressed="${d.station===s}"><span class="cwstation-top"><strong>${esc(s[0])}</strong></span></button>`).join('');const bind=el=>choose(el,'data-cstop',i=>{if(d.station!==rawStops[+i]){d.station=rawStops[+i];d.line='';d.direction=''}});const list=()=>{if(!$('clist'))return;$('clist').innerHTML=rows(rawStops.filter(s=>s[0].toLowerCase().includes($('cq').value.toLowerCase())));bind($('clist'))};const near=()=>{if(!$('cnear'))return;$('cnear').innerHTML=userPosition?rows([...rawStops].sort((a,b)=>distance(a)-distance(b)).slice(0,3),true):'<small>Activez la localisation depuis l’accueil pour afficher les stations proches.</small>';bind($('cnear'))};$('cq').oninput=list;list();near();if(positionPending)positionPending.then(near).catch(()=>{});}
  if(step===1)choose($('content'),'data-dir',l=>d.direction=l);
  if(step===2){choose($('content'),'data-loc',l=>d.location=l)}
  if(step===3)$('cconfirm').onchange=update;
@@ -1548,6 +1548,7 @@ function tripView(destination="",departure=""){
  const opts=preparedTripOptions;
  open(`<div class="trip-fields" style="padding-top:16px"><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Stations à proximité</h3><div id="tripNear" aria-live="polite"></div></section><section class="orn-group trip-input-group"><label for="tripFrom">Station de départ</label><select id="tripFrom"><option value="">Sélectionner</option>${opts}</select><label for="tripTo">Station d’arrivée</label><select id="tripTo"><option value="">Sélectionner</option>${opts}</select></section><p id="tripError" role="status"></p><button class="primary" id="tripCalc">Calculer</button><aside class="orn-inline-ad orn-direct-ad" aria-label="Publicité — sponsor direct"><span class="orn-inline-ad-label">Publicité</span><span class="orn-inline-ad-placeholder">Emplacement sponsor réservé</span></aside></div>`);
  $('panel').classList.add('trip-panel');
+ if(ORN_ADS.mode==='house')ornRenderHouseAd($('content').querySelector('.orn-direct-ad'),'tripForm');
  fitTripPicker('tripFrom');fitTripPicker('tripTo');if(departure){$('tripFrom').value=departure;$('tripFrom').dispatchEvent(new Event('change'));}if(destination){$('tripTo').value=destination;$('tripTo').dispatchEvent(new Event('change'));}
  const out=$('tripNear');
  const near=()=>{if(!out?.isConnected||!userPosition)return;out.innerHTML=[...rawStops].sort((a,b)=>distance(a)-distance(b)).slice(0,3).map(s=>`<button type="button" class="card station-row trip-near-choice" data-station="${esc(s[0])}"><span><div class="station-title-line"><strong>${esc(s[0])}</strong><small class="station-distance">${Math.round(distance(s))} m</small></div></span><span class="station-indicator">${rainIndicator(s[0])}</span></button>`).join('');out.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{$('tripFrom').value=btn.dataset.station;$('tripFrom').dispatchEvent(new Event('change'));out.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===btn))})};
@@ -1611,12 +1612,12 @@ let ornInlineObserver=null;
 // Five original 5:1 banners, served only from this website. The starting offset
 // varies per page load; each placement remains stable during the visit.
 const ORN_HOUSE_ADS=Object.freeze(['ornicar-publicite-01.webp','ornicar-publicite-02.webp','ornicar-publicite-03.webp','ornicar-publicite-04.webp','ornicar-publicite-05.webp']);
-const ORN_HOUSE_KEYS=Object.freeze(['home','archive','history','statistics','tripResult']);
+const ORN_HOUSE_KEYS=Object.freeze(['home','archive','history','statistics','tripResult','tripForm']);
 const ornHouseOffset=Math.floor(Math.random()*ORN_HOUSE_ADS.length);
 function ornRenderHouseAd(el,key){
  if(!el)return;
  const index=ORN_HOUSE_KEYS.indexOf(key);if(index<0)return;
- const src=ORN_HOUSE_ADS[(index+ornHouseOffset)%ORN_HOUSE_ADS.length];
+ const src=key==='tripForm'?ORN_HOUSE_ADS[0]:ORN_HOUSE_ADS[(index+ornHouseOffset)%ORN_HOUSE_ADS.length];
  if(el.dataset.ornHouseAd===src&&el.querySelector('img.orn-house-image')){el.hidden=false;return;}
  const button=document.createElement('button');button.type='button';button.className='orn-house-link';button.setAttribute('aria-label','Publicité Ornicar — consulter la météo');
  const img=document.createElement('img');img.className='orn-house-image';img.width=900;img.height=180;img.alt='Ornicar — consulter la météo';img.decoding='async';
@@ -1707,7 +1708,9 @@ let approvedAlertsRequest=0;
 function approvedServiceStatus(a){return String(a?.statut??a?.status??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/ +/g,'_');}
 function serviceAlertCard(a){
  const station=String(a.station||'').trim()||'Station non précisée';
- const category=String(a.categorie||'').trim()||'Signalement';
+ const rawCategory=String(a.categorie||a.category||'').trim();
+ const legacyCategories={'Accessibilité':'À bord','Propreté':'Intérieur','Information voyageurs':'Extérieur','Équipement':'Autours','Retard':'Autre'};
+ const category=Object.prototype.hasOwnProperty.call(legacyCategories,rawCategory)?legacyCategories[rawCategory]:(rawCategory||'Signalement');
  const direction=String(a.destination||'').trim();
  const rawTime=String(a.heure||'').trim(),timeMatch=rawTime.match(/^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/);
  const row=document.createElement('article');row.className='service-alert-row';
