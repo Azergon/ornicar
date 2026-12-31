@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ornicar V2 — Réseau STIB</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ornicar V2 — Réseau STIB</title><meta name="description" content="Ornicar, plateforme indépendante et communautaire : carte du réseau STIB, observations météo par station, signalements, historique et itinéraires à Bruxelles."><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'"><style>
 *{box-sizing:border-box}body{margin:0;background:#101e2d;color:whitesmoke;font:15px system-ui}header,nav{display:flex;align-items:center;gap:8px;padding:12px;background:#192b3d}header strong{color:#ff9447;letter-spacing:2px;font-size:21px}header button{margin-left:auto}button,input,select,textarea{font:inherit;border:1px solid #496078;border-radius:10px;padding:11px;background:#20364b;color:whitesmoke}button{cursor:pointer}button.primary{background:#ff9447;color:#101e2d;font-weight:800;border:0}main{max-width:1000px;margin:auto;padding:12px}#map{height:52vh;min-height:240px;border-radius:16px;background:#20364b}nav{justify-content:center;flex-wrap:wrap;position:sticky;bottom:0;z-index:500}nav button{flex:1;min-width:70px;font-size:13px}h2{font-size:20px}p,small{color:#a9bacb;line-height:1.5}.card{background:#192b3d;border:1px solid #30465d;border-radius:14px;padding:14px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{width:100%;margin:5px 0 12px}label{display:block;font-weight:600}dialog{background:#101e2d;color:whitesmoke;border:1px solid #496078;border-radius:18px;width:min(94%,560px);max-height:85vh;padding:18px}dialog::backdrop{background:#0009}.close{float:right} .startup-splash{position:fixed;inset:0;background:#101e2d;z-index:9999;display:grid;place-items:center}.startup-splash-card{width:min(75vw,320px);aspect-ratio:1;position:relative}.startup-slide{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}.startup-slide.active{opacity:1}.muted{color:#a9bacb;font-size:13px} [hidden]{display:none!important} :focus-visible{outline:2px solid #ff9447} 
 :root{color-scheme:dark;--bg:#101e2d;--panel:#192b3d;--map:#102234;--line:#3b5269;--muted:#a9bacb;--accent:#ff9447}
 body{font-size:14px;background:var(--bg)}header{position:sticky;top:0;z-index:600;justify-content:space-between;border-bottom:1px solid #30465d;padding:12px 16px}header strong{position:absolute;left:50%;transform:translateX(-50%);font-size:19px}header button{margin:0;background:transparent;border:0;padding:8px}main{max-width:760px;padding:12px 14px 18px}main>p{text-align:center;font-size:12px;margin:2px 0 14px}#search{background:#20364b;border:1px solid #30465d;font-size:13px;margin:0 0 10px;padding:12px 14px}#map{height:clamp(280px,55dvh,560px);background:#102234;border:1px solid #3b5269;border-radius:16px;isolation:isolate}#map .leaflet-tile-pane{filter:brightness(.85) sepia(.24) hue-rotate(155deg) saturate(1.45)}.leaflet-control-zoom a{background:#101e2d!important;color:whitesmoke!important;border-color:#3b5269!important}.leaflet-control-zoom{border:1px solid #3b5269!important;border-radius:10px!important;overflow:hidden}.leaflet-control-attribution{background:#101e2dcc!important;color:#a9bacb!important;font-size:9px!important}.leaflet-control-attribution a{color:#a9bacb!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#192b3d;color:whitesmoke}.map-wrap{position:relative}.map-label{position:absolute;top:12px;right:12px;z-index:450;background:#101e2dee;border:1px solid #3b5269;border-radius:9px;padding:8px 10px;font-size:11px;pointer-events:none}.map-label:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#73d0ae;margin-right:7px}.card{border-color:#30465d;background:#192b3d;padding:13px;border-radius:14px}.card p{font-size:12px;margin:6px 0 12px}button.primary{color:white;min-height:44px}#reportBtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}nav{background:#101e2df5;border-top:1px solid #30465d;max-width:760px;margin:auto;padding:8px 10px max(8px,env(safe-area-inset-bottom));flex-wrap:nowrap;gap:4px}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;color:#a9bacb;font-size:10px;min-width:0;padding:8px 3px}nav button.active{color:#ff9447;background:#20364b}svg.ui-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}dialog{border-color:#3b5269;box-shadow:0 20px 70px #0007}dialog h2{font-size:18px}dialog input,dialog select,dialog textarea{background:#20364b;border-color:#3b5269}dialog .close{background:transparent;border:0;font-size:22px;padding:0 6px}main>small{font-size:10px;display:block;text-align:center}.startup-slides{position:absolute;inset:0}
@@ -890,6 +890,30 @@ a:focus-visible{outline:2px solid var(--orn-focus);outline-offset:1px;border-rad
 .orn-house-image{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:contain;border-radius:10px}
 body:has(#ornSponsor[data-orn-house-ad]:not([hidden])){padding-bottom:calc(32px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px + min(90px,calc((100vw - 12px) / 5)) + var(--orn-nav-extra,0px))!important}
 </style>
+
+<style id="orn-alert-timeline-v2">
+#networkAlerts .service-alert-row{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px 0 8px;min-height:0}
+#networkAlerts .service-alert-content{display:grid;grid-template-columns:35px minmax(0,1fr) max-content;align-items:start;gap:6px;min-width:0}
+#networkAlerts .service-alert-time{font-size:11px;line-height:1.35;align-self:start;padding-top:1px}
+#networkAlerts .service-alert-details{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;padding:0;min-width:0}
+#networkAlerts .service-alert-titleline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;line-height:1.25;min-width:0}
+#networkAlerts .service-alert-station{font-size:12px;font-weight:800;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+#networkAlerts .service-alert-direction{font-size:10px;color:#c6d3e2;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+#networkAlerts .service-alert-category{font-size:11px;color:#a9bacb;line-height:1.3;overflow-wrap:anywhere;min-width:0}
+#networkAlerts .service-alert-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:1px;min-width:0;border:0;padding:0;text-align:right}
+#networkAlerts .service-alert-weather{min-height:16px}
+#networkAlerts .service-alert-weather .rain-reading{font-size:13px;gap:3px;line-height:1.2}
+#networkAlerts .service-alert-weather .rain-weather-icon{width:18px;height:16px;font-size:15px}
+#networkAlerts .service-alert-remaining{font-size:10px;font-weight:650;color:#ffb77f;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
+#networkAlerts .service-alert-progress{display:block;width:100%;height:3px;appearance:none;-webkit-appearance:none;border:0;border-radius:20px;overflow:hidden;background:#354c60;color:#ff9447}
+#networkAlerts .service-alert-progress::-webkit-progress-bar{background:#354c60;border-radius:20px}
+#networkAlerts .service-alert-progress::-webkit-progress-value{background:#ff9447;border-radius:20px;transition:width .35s linear}
+#networkAlerts .service-alert-progress::-moz-progress-bar{background:#ff9447;border-radius:20px}
+#networkAlerts .service-alert-row[data-state="finished"] .service-alert-remaining,#networkAlerts .service-alert-row[data-state="elapsed"] .service-alert-remaining,#networkAlerts .service-alert-row[data-state="unknown"] .service-alert-remaining{color:#a9bacb}
+#networkAlerts .service-alert-notice{font-size:10px;color:#a9bacb;padding:6px 0;line-height:1.35;border-top:1px solid #354c60}
+@media(max-width:350px){#networkAlerts .service-alert-content{grid-template-columns:31px minmax(0,1fr) max-content;gap:4px}#networkAlerts .service-alert-station{font-size:11px}#networkAlerts .service-alert-direction,#networkAlerts .service-alert-remaining{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#networkAlerts .service-alert-progress::-webkit-progress-value{transition:none}}
+</style>
 </head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
     <div class="startup-splash-card">
       <div class="startup-slides" id="startupSlides">
@@ -1211,7 +1235,18 @@ async function restoreAuth(){
  try{return await rememberRestore;}finally{rememberRestore=null;}
 }
 window.addEventListener('focus',()=>{if(!activeAuth())restoreAuth();});
-async function authRequest(action, data){const r=await fetch(HISTORY_API,{method:'POST',credentials:'omit',body:JSON.stringify({action,...data})});const j=await r.json();if(!j.ok)throw Error(j.error||'Accès indisponible');return j;}
+async function ornApiJson(url, options={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(url,{...options,signal:controller.signal});
+  if(!response.ok)throw Error('Service indisponible (HTTP '+response.status+').');
+  const data=await response.json();
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Réponse invalide.');
+  return data;
+ }catch(e){if(controller.signal.aborted)throw Error('Le service ne répond pas. Veuillez réessayer.');throw e;}
+ finally{clearTimeout(timer);}
+}
+async function authRequest(action, data){const j=await ornApiJson(HISTORY_API,{method:'POST',credentials:'omit',body:JSON.stringify({...data,action})});if(!j.ok)throw Error(j.error||'Accès indisponible');return j;}
 const pendingAccountMessage='La vérification de votre compte est en cours et peut prendre quelques heures. Merci de votre patience. En attendant, n’hésitez pas à consulter notre plateforme et à revenir plus tard.';
 function showAuthMessage(el,message){el.textContent=message;if(message.includes('ornicar.support@gmail.com')){const email='ornicar.support@gmail.com';const parts=message.split(email);el.textContent=parts[0];const link=document.createElement('a');link.href='mailto:'+email;link.textContent=email;el.append(link,document.createTextNode(parts.slice(1).join(email)));}}
 const ornGrades=['Nouveau','Habitué','Confirmé','Expert','Vétéran'];
@@ -1525,7 +1560,7 @@ function drawHistoryStats(resetScroll=false){
  ornInlinePlacement('statistics',charts.valid>=10);
 }
 $('historyStatsClose').onclick=()=>$('historyStatsDialog').close();
-async function loadHistoricalRows(){if(historicalBusy)return;historicalBusy=true;if(!historicalRows){historicalLoadMessage='Chargement…';updateHistoryMeta();}try{let d;if(window.google?.script?.run)d=await ornicarRpc('getHistoricalRows');else{const response=await fetch(HISTORY_API+'?action=history',{credentials:'omit',cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);d=await response.json()}if(!d.ok||!Array.isArray(d.rows)||!d.rows.every(r=>Array.isArray(r)&&r.length===4))throw Error('Réponse invalide');historicalRows=d.rows;historicalUpdatedAt=new Date();historicalLoadMessage='';paintHistoricalRows()}catch(e){historicalLoadMessage=historicalRows?'Dernière lecture conservée — connexion indisponible.':'Historique indisponible — API à configurer.';updateHistoryMeta()}finally{historicalBusy=false;if($('historyStatsDialog')?.open&&!historicalRows)drawHistoryStats();refreshStationInfo()}}
+async function loadHistoricalRows(){if(historicalBusy)return;historicalBusy=true;if(!historicalRows){historicalLoadMessage='Chargement…';updateHistoryMeta();}try{let d;if(window.google?.script?.run)d=await ornicarRpc('getHistoricalRows');else{d=await ornApiJson(HISTORY_API+'?action=history',{credentials:'omit',cache:'no-store'})}if(!d.ok||!Array.isArray(d.rows)||!d.rows.every(r=>Array.isArray(r)&&r.length===4))throw Error('Réponse invalide');historicalRows=d.rows;historicalUpdatedAt=new Date();historicalLoadMessage='';paintHistoricalRows()}catch(e){historicalLoadMessage=historicalRows?'Dernière lecture conservée — connexion indisponible.':'Historique indisponible — API à configurer.';updateHistoryMeta()}finally{historicalBusy=false;if($('historyStatsDialog')?.open&&!historicalRows)drawHistoryStats();refreshStationInfo()}}
 loadHistoricalRows();setInterval(loadHistoricalRows,30000);
 
 const slides=[...document.querySelectorAll('.startup-slide')];const splash=$('startupSplash');
@@ -1571,7 +1606,7 @@ function tripResults(a,b){
 $('panel').addEventListener('close',()=>$('panel').classList.remove('trip-panel'));
 
 </script><script>document.addEventListener('pointerdown',function(e){const a=document.getElementById('networkAlerts');if(a.open&&!a.contains(e.target))a.open=false;});</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>[r.active,r.waiting,r.installing].some(w=>w&&new URL(w.scriptURL).pathname.endsWith('/ornicar-sw.js'))).map(r=>r.unregister()))).catch(()=>{});}</script><script>(()=>{const sel=document.getElementById('mapLine');const btn=document.createElement('button');btn.type='button';btn.className='trip-picker-trigger';btn.id='mapLineCustom';btn.style.cssText='flex:1 1 0;min-width:0;width:auto;height:34px;font-size:12px;overflow:hidden';btn.innerHTML='<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';sel.after(btn);sel.style.setProperty('display','none','important');const reset=document.createElement('button');reset.type='button';reset.id='mapLineReset';reset.setAttribute('aria-label','Réinitialiser les filtres de lignes');reset.title='Réinitialiser les filtres de lignes';reset.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V5m0 7h7"/></svg>';btn.after(reset);reset.onclick=()=>{selectedLines.clear();refreshTransportFilters();sync()};const sync=()=>{btn.firstElementChild.textContent=selectedLines.size?'Filtres actifs':'Toutes les lignes';reset.hidden=!selectedLines.size;btn.setAttribute('aria-label',selectedLines.size?'Filtres actifs : modifier les lignes':'Toutes les lignes')};new MutationObserver(sync).observe(sel,{childList:true,subtree:true});sel.addEventListener('change',sync);sync();btn.onclick=()=>{const overlay=document.createElement('div');overlay.className='trip-picker-overlay';overlay.innerHTML='<div class="trip-picker-box" role="dialog" aria-modal="true" aria-label="Toutes les lignes"><button class="picker-close orn-close-icon" type="button" aria-label="Fermer"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="trip-picker-options line-square-options"></div></div>';document.body.append(overlay);const close=()=>{overlay.remove();btn.focus()};overlay.querySelector('.picker-close').onclick=close;overlay.onclick=e=>{if(e.target===overlay)close()};const list=overlay.querySelector('.trip-picker-options');function render(){list.replaceChildren();const all=document.createElement('button');all.type='button';all.className='line-all';all.textContent='Toutes les lignes';all.setAttribute('aria-pressed',String(!selectedLines.size));all.onclick=()=>{selectedLines.clear();refreshTransportFilters();sync();render()};list.append(all);for(const group of sel.querySelectorAll('optgroup')){const heading=document.createElement('div');heading.className='line-picker-category';heading.textContent=group.label;list.append(heading);const grid=document.createElement('div');grid.className='line-square-grid';list.append(grid);for(const opt of group.querySelectorAll('option')){const c=opt.value,r=GTFS_ROUTES[c],colors=stationLineColors[c]||[r[3],'#fff'];const item=document.createElement('button');item.type='button';item.className='line-square';item.textContent=r[1].replace(/^T(?=\d)/,'');item.style.setProperty('--line-bg',colors[0]);item.style.setProperty('--line-fg',colors[1]);item.setAttribute('aria-pressed',String(selectedLines.has(c)));item.setAttribute('aria-label',opt.textContent);item.onclick=()=>{if(selectedLines.has(c))selectedLines.delete(c);else selectedLines.add(c);refreshTransportFilters();sync();render()};grid.append(item)}}}overlay.onkeydown=e=>{if(e.key==='Escape')close()};render()}})();</script><script>
-async function ornicarRpc(name,...args){const actions={getApprovedServiceAlerts:'alerts',getSummary:'summary',getArchiveRows:'archives',getThermalRows:'thermal',getHistoricalRows:'history',submitServiceReport:'serviceReport'};if(!actions[name])throw Error('Action inconnue');const response=await fetch(HISTORY_API+(name==='submitServiceReport'?'':'?action='+actions[name]),name==='submitServiceReport'?{method:'POST',body:JSON.stringify({action:actions[name],report:args[0]}),credentials:'omit'}:{credentials:'omit',cache:'no-store'});const d=await response.json();if(!d.ok)throw Error(d.error||'API indisponible');return d;}
+async function ornicarRpc(name,...args){const actions={getApprovedServiceAlerts:'alerts',getSummary:'summary',getArchiveRows:'archives',getThermalRows:'thermal',getHistoricalRows:'history',submitServiceReport:'serviceReport'};if(!actions[name])throw Error('Action inconnue');const d=await ornApiJson(HISTORY_API+(name==='submitServiceReport'?'':'?action='+actions[name]),name==='submitServiceReport'?{method:'POST',body:JSON.stringify({action:actions[name],report:args[0]}),credentials:'omit'}:{credentials:'omit',cache:'no-store'});if(!d.ok)throw Error(d.error||'API indisponible');return d;}
 
 var rainObservations = new Map();
 function rainKey(name){return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');}
@@ -1589,7 +1624,8 @@ function rainPresentation(name){
 }
 function rainIndicator(name){const p=rainPresentation(name);return `<span class="rain-reading" data-rain-station="${esc(name)}" style="--rain-color:${p.color}" title="${esc(p.title)}" aria-label="${esc(p.title)}"><span class="rain-value">${esc(p.label)}</span>${p.icon}</span>`;}
 function paintRainIndicator(el){const p=rainPresentation(el.dataset.rainStation);el.style.setProperty('--rain-color',p.color);el.title=p.title;el.setAttribute('aria-label',p.title);el.innerHTML='<span class="rain-value">'+esc(p.label)+'</span>'+p.icon;}
-async function refreshRain(){try{const d=await ornicarRpc('getArchiveRows');if(!Array.isArray(d.rows))throw Error('Observations absentes');const next=new Map(), conflicts=new Set();for(const r of d.rows){if(typeof r.station!=='string'||typeof r.p_r!=='number'||!Number.isFinite(r.p_r)||r.p_r<0||r.p_r>100)continue;const k=rainKey(r.station);if(next.has(k)&&next.get(k)!==r.p_r)conflicts.add(k);next.set(k,r.p_r);}for(const k of conflicts)next.delete(k);rainObservations=next;document.querySelectorAll('[data-rain-station]').forEach(paintRainIndicator);document.getElementById('tripStations')?.dispatchEvent(new Event('rainrefresh'));}catch(e){console.warn('Observations météo indisponibles',e);}}
+let rainBusy=false;
+async function refreshRain(){if(rainBusy)return;rainBusy=true;try{const d=await ornicarRpc('getArchiveRows');if(!Array.isArray(d.rows))throw Error('Observations absentes');const next=new Map(), conflicts=new Set();for(const r of d.rows){if(typeof r.station!=='string'||typeof r.p_r!=='number'||!Number.isFinite(r.p_r)||r.p_r<0||r.p_r>100)continue;const k=rainKey(r.station);if(next.has(k)&&next.get(k)!==r.p_r)conflicts.add(k);next.set(k,r.p_r);}for(const k of conflicts)next.delete(k);rainObservations=next;document.querySelectorAll('[data-rain-station]').forEach(paintRainIndicator);document.getElementById('tripStations')?.dispatchEvent(new Event('rainrefresh'));}catch(e){console.warn('Observations météo indisponibles');}finally{rainBusy=false;}}
 
 let archiveSummaryCache=null, summaryBusy=false;
 function paintSummary(error=false){for(const [id,key,label] of [['historySummary','historique','Historique']]){const el=document.getElementById(id);if(!el)continue;el.textContent=archiveSummaryCache?label+' : '+archiveSummaryCache[key].count+' enregistrements · '+(error?'Dernière lecture conservée':'Actualisé le '+new Date(archiveSummaryCache.updatedAt).toLocaleString('fr-BE')):error?'Connexion indisponible.':'Chargement…';}}
@@ -1705,7 +1741,56 @@ function ornEnterPlatform(){
 }
 </script><script>window.addEventListener("load",async()=>{await startupFinished;await promptOrnPrivacy();const restored=await restoreAuth();if(restored){ornEnterPlatform();return;}let seen=false;try{seen=!!sessionStorage.getItem("ornicarWelcomeSeen");sessionStorage.setItem("ornicarWelcomeSeen","1");}catch(e){}let entered=false;try{entered=sessionStorage.getItem("ornicarAdsEntry")==="1";}catch(e){}if(!seen||!entered)startupFinished.then(()=>{if(!activeAuth()&&!document.getElementById("panel").open)profileView();});else ornEnterPlatform();});</script><script>
 let approvedAlertsRequest=0;
+const ORN_ALERT_DURATION=120*60*1000;
+let serviceAlertRows=[],serviceAlertClock=null,serviceAlertHistoryComplete=false,serviceAlertsAvailable=false;
 function approvedServiceStatus(a){return String(a?.statut??a?.status??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/ +/g,'_');}
+// The approval time (column I), not the displayed HH:mm, determines expiry.
+// Accept only unambiguous ISO timestamps with a timezone or epoch milliseconds.
+function alertTimestamp(value){
+ if(typeof value==='number')return Number.isSafeInteger(value)&&value>=1e12&&value<=8.64e15?value:null;
+ if(typeof value!=='string')return null;
+ const v=value.trim();
+ if(/^\d{13}$/.test(v))return alertTimestamp(Number(v));
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/i.test(v))return null;
+ const t=Date.parse(v);return Number.isFinite(t)?t:null;
+}
+function alertStart(a){return alertTimestamp(a.validatedAt??a.dateValidation??a.date_validation??a.validationDate??a.startedAt??a.approvedAt);}
+function alertDeadline(a){return alertTimestamp(a.expiresAt??a.expirationAt??a.endsAt);}
+function alertNow(){return serviceAlertClock?serviceAlertClock.time+Math.max(0,performance.now()-serviceAlertClock.monotonic):Date.now();}
+function alertState(a,now){
+ const status=approvedServiceStatus(a),start=alertStart(a);
+ const finished=['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(status);
+ if(finished)return {state:'finished',remaining:0,ratio:0,label:'Terminée'};
+ const deadline=alertDeadline(a)??(start===null?null:start+ORN_ALERT_DURATION);
+ if(deadline===null)return {state:'unknown',remaining:null,ratio:null,label:'Durée indisponible'};
+ if(deadline-now>ORN_ALERT_DURATION+60000)return {state:'unknown',remaining:null,ratio:null,label:'Heure de validation indisponible'};
+ const remaining=Math.max(0,Math.min(ORN_ALERT_DURATION,deadline-now));
+ if(remaining===0)return {state:'elapsed',remaining:0,ratio:0,label:'Délai écoulé'};
+ const seconds=Math.ceil(remaining/1000),minutes=Math.floor(seconds/60),ss=String(seconds%60).padStart(2,'0');
+ return {state:'active',remaining,ratio:remaining/ORN_ALERT_DURATION,label:minutes+' min '+ss+' s'};
+}
+function latestServiceAlerts(d){
+ // recentAlerts is the preferred API contract: only previously published records, including completed ones.
+ // Legacy alerts is an approved-only feed: never infer a missing record's final status.
+ const recent=Array.isArray(d.recentAlerts),source=recent?d.recentAlerts:d.alerts;
+ if(!Array.isArray(source))throw Error('Réponse invalide');
+ const seen=new Set(),rows=[];
+ for(const a of source){
+  if(!a||typeof a!=='object'||Array.isArray(a))continue;
+  const status=approvedServiceStatus(a),start=alertStart(a);
+  const active=['VALIDE','EN_COURS'].includes(status)||(!recent&&status==='');
+  const ended=['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(status);
+  // A NON row never published/approved must not become public.
+  if(!active&&!(ended&&(recent||start!==null||alertDeadline(a)!==null)))continue;
+  const ref=String(a.ref??a.id??'').trim();
+  if(ref&&seen.has(ref))continue;
+  if(ref)seen.add(ref);
+  rows.push(a);
+ }
+ // If timestamps are absent, preserve the server's declared newest-first order.
+ if(rows.every(a=>alertStart(a)!==null))rows.sort((a,b)=>alertStart(b)-alertStart(a));
+ return {rows:rows.slice(0,5),complete:recent||rows.some(a=>['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(approvedServiceStatus(a)))};
+}
 function serviceAlertCard(a){
  const station=String(a.station||'').trim()||'Station non précisée';
  const rawCategory=String(a.categorie||a.category||'').trim();
@@ -1714,27 +1799,68 @@ function serviceAlertCard(a){
  const direction=String(a.destination||'').trim();
  const rawTime=String(a.heure||'').trim(),timeMatch=rawTime.match(/^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/);
  const row=document.createElement('article');row.className='service-alert-row';
- const time=document.createElement('time');time.className='service-alert-time';time.textContent=timeMatch?timeMatch[1].padStart(2,'0')+':'+timeMatch[2]:'—';if(timeMatch)time.dateTime=time.textContent;else time.setAttribute('aria-label','Heure indisponible');
+ const content=document.createElement('div');content.className='service-alert-content';
+ const time=document.createElement('time');time.className='service-alert-time';
+ const start=alertStart(a);
+ time.textContent=timeMatch?timeMatch[1].padStart(2,'0')+':'+timeMatch[2]:start!==null?new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(start):'—';
+ if(timeMatch)time.dateTime=time.textContent;else if(start!==null)time.dateTime=new Date(start).toISOString();else time.setAttribute('aria-label','Heure indisponible');
  const details=document.createElement('div');details.className='service-alert-details';
+ const titleLine=document.createElement('div');titleLine.className='service-alert-titleline';
  const title=document.createElement('strong');title.className='service-alert-station';title.textContent=station;
- const detail=document.createElement('span');detail.className='service-alert-category';detail.textContent=category+(direction?' · Direction '+direction:'');
- details.append(title,detail);
+ const dest=document.createElement('span');dest.className='service-alert-direction';dest.textContent=direction?'→ '+direction:'—';dest.title=direction?'Direction '+direction:'Direction non renseignée';
+ titleLine.append(title,dest);
+ const detail=document.createElement('span');detail.className='service-alert-category';detail.textContent=category;
+ details.append(titleLine,detail);
+ const side=document.createElement('div');side.className='service-alert-side';
  const weather=document.createElement('div');weather.className='service-alert-weather';weather.innerHTML=rainIndicator(station);
- row.append(time,details,weather);return row;
+ const remaining=document.createElement('span');remaining.className='service-alert-remaining';remaining.setAttribute('aria-label','Compte à rebours');
+ side.append(weather,remaining);content.append(time,details,side);
+ const progress=document.createElement('progress');progress.className='service-alert-progress';progress.max=120;progress.setAttribute('aria-label','Temps restant avant la fin de l’alerte, sur 120 minutes');
+ row.append(content,progress);row.alertData=a;updateServiceAlertCard(row,alertNow());return row;
+}
+function updateServiceAlertCard(row,now){
+ const data=alertState(row.alertData,now);
+ row.dataset.state=data.state;
+ const remaining=row.querySelector('.service-alert-remaining'),bar=row.querySelector('progress');
+ remaining.textContent=data.state==='active'?data.label:data.state==='unknown'?'—':'00 min 00 s';
+ if(data.ratio===null){bar.hidden=true;bar.removeAttribute('value');}
+ else {bar.hidden=false;bar.value=data.ratio*120;}
+ return data.state;
+}
+function tickServiceAlerts(){
+ const now=alertNow();let count=0;
+ for(const row of serviceAlertRows){const st=updateServiceAlertCard(row,now);if(st==='active'||st==='unknown')count++;}
+ const label=document.querySelector('#networkAlerts summary small');
+ if(serviceAlertsAvailable&&label){label.textContent=count+' active'+(count===1?'':'s');label.dataset.state=count?'active':'empty';}
 }
 async function refreshApprovedAlerts(){
  const request=++approvedAlertsRequest;
  const body=document.querySelector('#networkAlerts .alert-body'),label=document.querySelector('#networkAlerts summary small');if(!body||!label)return;
  try{
-  const d=await ornicarRpc('getApprovedServiceAlerts');if(!Array.isArray(d.alerts))throw Error('Réponse invalide');if(request!==approvedAlertsRequest)return;
-  // Do not infer expiration from the browser clock. Only honor a status already provided by the server.
-  const active=d.alerts.filter(a=>a&&typeof a==='object'&&['','VALIDE','EN_COURS'].includes(approvedServiceStatus(a)));
-  body.replaceChildren();label.textContent=active.length+' active'+(active.length===1?'':'s');label.dataset.state=active.length?'active':'empty';
-  if(!active.length)body.textContent='Aucune alerte de service en cours.';
-  else for(const a of active)body.append(serviceAlertCard(a));
- }catch(e){if(request!==approvedAlertsRequest)return;body.textContent='Alertes temporairement indisponibles.';label.textContent='Indisponible';label.dataset.state='error';}
+  const d=await ornicarRpc('getApprovedServiceAlerts');if(request!==approvedAlertsRequest)return;
+  const selected=latestServiceAlerts(d);
+  const currentTime=alertTimestamp(d.serverNow);serviceAlertClock=currentTime===null?null:{time:currentTime,monotonic:performance.now()};
+  const now=alertNow();
+  serviceAlertHistoryComplete=selected.complete;
+  const next=selected.rows.map(a=>{
+   // Explicit server remainingSeconds is converted to a display deadline for this snapshot.
+   // Nothing is written back; the next server snapshot remains authoritative.
+   if(alertDeadline(a)===null&&alertStart(a)===null&&typeof a.remainingSeconds==='number'&&Number.isFinite(a.remainingSeconds)&&a.remainingSeconds>=0&&a.remainingSeconds<=120*60){a={...a,expiresAt:Math.round(now+a.remainingSeconds*1000)};}
+   return serviceAlertCard(a);
+  });
+  body.replaceChildren(...next);serviceAlertRows=next;serviceAlertsAvailable=true;
+  if(!next.length){const empty=document.createElement('div');empty.textContent='Aucune alerte de service disponible.';body.append(empty);}
+  if(!serviceAlertHistoryComplete){const info=document.createElement('div');info.className='service-alert-notice';info.textContent='Historique des alertes terminées non fourni par le serveur.';body.append(info);}
+  tickServiceAlerts();
+ }catch(e){if(request!==approvedAlertsRequest)return;
+  // Never claim cached data are current after a failed refresh.
+  serviceAlertsAvailable=false;
+  label.textContent='Indisponible';label.dataset.state='error';
+  body.replaceChildren();serviceAlertRows=[];body.textContent='Alertes temporairement indisponibles.';
+ }
 }
-refreshApprovedAlerts();setInterval(refreshApprovedAlerts,30000);
+refreshApprovedAlerts();setInterval(refreshApprovedAlerts,30000);setInterval(tickServiceAlerts,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickServiceAlerts();refreshApprovedAlerts();}});
 </script><script id="orn-home-sponsor-layout">
 (()=>{const nav=document.querySelector('body>nav');if(!nav)return;
  const fit=()=>{const r=nav.getBoundingClientRect();if(!r.width||!r.height)return;
