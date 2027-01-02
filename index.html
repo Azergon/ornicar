@@ -1050,7 +1050,7 @@ function decodePath(str){
  while(at<str.length){lat+=next();lon+=next();points.push([lat/1e6,lon/1e6])}
  return points;
 }
-const normalize=s=>ornStationLabel(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const normalize=s=>rainKey(s);
 const byStationName=new Map(rawStops.map(s=>[s[0],s]));
 const pointGroups=new Map();for(const p of GTFS_POINTS){if(!pointGroups.has(p[1]))pointGroups.set(p[1],[]);pointGroups.get(p[1]).push(p)}
 function lineBadge(c){const r=GTFS_ROUTES[c];return r?'<span class="map-line-chip" style="background:'+r[3]+';color:'+r[4]+'">'+esc(r[1])+'</span>':''}
@@ -1627,7 +1627,7 @@ function ornStationPercent(name){
  const v=rainObservations?.get(k);
  return v===100&&ornLastBase?.has(k)&&ornEndedKeys?.has(k)?ornLastBase.get(k):v;
 }
-function rainKey(name){return ornStationLabel(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');}
+function rainKey(name){return ornStationLabel(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’‘ʼ]/g,' ').replace(/[\u2010-\u2015-]/g,' ').replace(/\s+/g,' ').trim();}
 function rainLabel(name){const v=ornStationPercent(name);return Number.isFinite(v)?Math.round(v).toLocaleString('fr-BE')+' %':'— %';}
 function rainPresentation(name){
  const value=ornStationPercent(name);
