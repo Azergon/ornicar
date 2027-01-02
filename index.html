@@ -909,12 +909,27 @@ a:focus-visible{outline:2px solid var(--orn-focus);outline-offset:1px;border-rad
 #ornPopupTitle{display:none}
 #panel[data-orn-popup-title][open]{display:grid!important;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:44px minmax(0,1fr);column-gap:8px;row-gap:6px;align-items:start}
 #panel[data-orn-popup-title]>#ornPopupTitle{display:flex;align-items:center;grid-area:1/1;min-width:0;height:44px;margin:0;color:#fff;font-size:18px;font-weight:750;line-height:1.2}
-/* Shared close treatment: 10px inset and a soft radial fade, with a 44px touch target. */
-#panel[data-orn-popup-title]>#close.orn-close-icon,#historyStatsDialog #historyStatsClose.orn-close-icon{position:absolute!important;inset:10px 10px auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;margin:0!important;padding:0!important;z-index:100!important}
-#panel[data-orn-popup-title]>#close.orn-close-icon::before,#historyStatsDialog #historyStatsClose.orn-close-icon::before{content:"";position:absolute;top:0;right:0;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle closest-side,rgba(245,245,245,.96) 0%,rgba(245,245,245,.90) 42%,rgba(245,245,245,.45) 72%,rgba(245,245,245,0) 100%);pointer-events:none}
-#panel[data-orn-popup-title]>#close.orn-close-icon .orn-close-glyph,#historyStatsDialog #historyStatsClose.orn-close-icon .orn-close-glyph{position:absolute;top:7px;right:7px;width:16px!important;height:16px!important;color:#192b3d!important}
-#panel[data-orn-popup-title]>#close.orn-close-icon:hover::before,#historyStatsDialog #historyStatsClose.orn-close-icon:hover::before{background:radial-gradient(circle closest-side,rgba(245,245,245,.96) 0%,rgba(245,245,245,.90) 42%,rgba(245,245,245,.45) 72%,rgba(245,245,245,0) 100%)}
-#historyStatsDialog .history-stat-heading{padding-inline-end:30px}
+/* Global X treatment: the same faded WhiteSmoke circle. Corner controls keep a 10px safe inset. */
+:root{--orn-close-fade:radial-gradient(circle closest-side,rgba(245,245,245,.96) 0%,rgba(245,245,245,.90) 42%,rgba(245,245,245,.45) 72%,rgba(245,245,245,0) 100%)}
+#panel>button.orn-close-icon,#panel[data-orn-popup-title]>#close.orn-close-icon,#panel:has(.login-shell)>#close.orn-close-icon,#networkPopup>#networkPopupClose.orn-close-icon,#networkPopup:has(.v3-actions)>#networkPopupClose.orn-close-icon,#historyStatsDialog #historyStatsClose.orn-close-icon,#ornLegalDialog #ornLegalClose.orn-close-icon,#ornProfileDrawer>button.orn-close-icon,#analysisDialog>#analysisClose.orn-close-icon,.trip-picker-box>.picker-close.orn-close-icon{position:absolute!important;inset:10px 10px auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;margin:0!important;padding:0!important;z-index:100!important}
+button.orn-close-icon::before{content:"";position:absolute;top:0;right:0;width:30px;height:30px;border-radius:50%;background:var(--orn-close-fade);pointer-events:none}
+button.orn-close-icon .orn-close-glyph,#networkPopup>#networkPopupClose .orn-close-glyph{position:absolute;top:7px;right:7px;width:16px!important;height:16px!important;color:#192b3d!important}
+button.orn-close-icon:hover::before,button.orn-close-icon:active::before{background:var(--orn-close-fade)}
+/* Give titles and controls room without moving inline clear/remove actions. */
+#historyStatsDialog .history-stat-heading{padding-inline-end:40px}
+#ornLegalDialog .orn-legal-head{min-height:56px;padding-inline-end:56px}
+#ornProfileDrawer .orn-drawer-top{min-height:44px;padding-inline-end:46px}
+#analysisTitle{min-height:36px;padding-inline-end:42px}
+#panel:not([data-orn-popup-title]):not(:has(.login-shell,.orn-auth-home))>#content{padding-top:36px!important;box-sizing:border-box}
+#networkPopup .station-v3:has(.v3-actions) .v3-title-row{min-height:42px;padding-right:44px}
+#networkPopup .station-info-heading{min-height:40px;padding-right:42px}
+#networkPopup .station-v3:not(:has(.v3-actions))>.v3-name{margin-inline-end:42px}
+.trip-picker-box>input[type=search]{width:calc(100% - 44px)!important}
+.trip-picker-box>.line-square-options{padding-inline-end:44px}
+#panel .orn-search-clear,#panel .history-selected-chip .orn-chip-x{position:relative;isolation:isolate}
+#panel .orn-search-clear::before,#panel .history-selected-chip .orn-chip-x::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--orn-close-fade);pointer-events:none}
+#panel .history-selected-chip .orn-chip-x::before{width:16px;height:16px}
+#panel .orn-search-clear svg,#panel .history-selected-chip .orn-chip-x svg{position:relative;stroke:#192b3d!important}
 #panel[data-orn-popup-title]>#content{grid-area:2/1/3/3;height:100%!important;max-height:none!important;min-height:0!important;padding:0!important}
 #panel[data-orn-popup-title]>#content>.history-filter-area:has(#archiveSearch),#panel[data-orn-popup-title]>#content>.history-filter-area:has(#historyQuery){margin-inline:0!important;width:100%!important;max-width:100%!important;min-width:0!important;align-self:stretch!important;box-sizing:border-box}
 #panel[data-orn-popup-title]>#content>.orn-group,#panel[data-orn-popup-title]>#content>#historyStatus,#panel[data-orn-popup-title]>#content>#historyStatActions{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-inline:0!important;align-self:stretch}
