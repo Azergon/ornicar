@@ -450,9 +450,6 @@ body>nav{bottom:calc(29px + env(safe-area-inset-bottom,0px))!important;padding-b
 .orn-cookie-buttons button:hover,.orn-cookie-buttons button:focus-visible{border-color:#ffb77f;background:#29435b}
 #ornCookieOptions{grid-column:1/-1;background:transparent!important}
 </style><style id="orn-advertising">
-#ornSponsor[hidden]{display:none!important}
-#ornSponsor{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(29px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px);width:var(--orn-nav-w,min(100%,760px));height:var(--orn-nav-h,64px);z-index:490;box-sizing:border-box;padding:5px 10px;display:grid;place-items:center;overflow:hidden;background:#101e2d;border:1px solid #30465d;border-radius:10px 10px 0 0}
-#ornSponsor .orn-sponsor-placeholder{font-size:11px;letter-spacing:.06em;color:#a9bacb;text-align:center}
 body.orn-sponsor-visible{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px + var(--orn-nav-extra,0px))!important}
 #ornGooglePrivacy[hidden]{display:none!important}
 .orn-inline-ad[hidden]{display:none!important}
@@ -519,11 +516,8 @@ button.primary,nav>#reportBtn{background:var(--accent)!important;color:#101e2d!i
 #map{background:var(--map)!important;border-color:var(--stroke)!important}
 body>main{gap:7px}
 .orn-inline-ad{box-sizing:border-box;min-width:0;flex:none;width:100%;margin:7px 0;padding:7px 10px;border:1px dashed #496078;border-radius:10px;background:#142536;text-align:center;overflow:hidden}
-#ornSponsor{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(29px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px);width:var(--orn-nav-w,min(100%,760px));height:var(--orn-nav-h,64px);margin:0;min-height:0;display:grid;place-items:center;box-sizing:border-box;padding:7px 10px;border:1px dashed #496078;border-radius:10px;background:#142536;text-align:center;overflow:hidden}
 .orn-inline-ad-label{display:block;color:var(--muted);font:10px/1.3 system-ui;text-transform:uppercase;letter-spacing:.07em;margin:0 0 3px}
 .orn-inline-ad .orn-inline-ad-placeholder{display:grid;place-items:center;min-height:36px;border:0;background:transparent;color:var(--muted);font-size:11px;letter-spacing:normal}
-#ornSponsor .orn-sponsor-placeholder{display:block;color:var(--muted);font-size:11px;letter-spacing:normal;line-height:1.4;text-align:center;margin:0}
-body:has(#ornSponsor:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px + var(--orn-nav-extra,0px))!important}
 .orn-inline-ad:has(.orn-inline-ad-placeholder)::before{content:"Publicité";display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 .orn-inline-ad:has(>.orn-inline-ad-label)::before{content:none}
 .orn-inline-ad:has(ins[data-ad-status="unfilled"]){display:none!important}
@@ -684,7 +678,6 @@ body>nav>button{font-size:var(--orn-type-caption);font-weight:600;line-height:1.
 .orn-legal-option strong,.orn-legal-controls button{font-size:var(--orn-type-body)}
 .orn-legal-option small,.orn-legal-check,#ornLegalCookieStatus{font-size:var(--orn-type-detail)}
 .orn-legal-tabs button{font-size:var(--orn-type-detail)!important;font-weight:600}
-#ornSponsor .orn-sponsor-placeholder,.orn-inline-ad .orn-inline-ad-placeholder,#content .orn-uniform-ad .orn-inline-ad-placeholder{font-family:var(--orn-font);font-size:var(--orn-type-detail);line-height:1.4}
 .orn-inline-ad-label,.orn-inline-ad:has(.orn-inline-ad-placeholder)::before{font-size:var(--orn-type-caption)}
 @media(min-width:900px){body>nav>button{font-size:var(--orn-type-detail)}}
 @media(max-width:420px){.history-meta-card strong{font-size:var(--orn-type-body)}.history-meta-card span{font-size:var(--orn-type-caption)}.history-period-title h3{font-size:var(--orn-type-detail)}.history-stat-total span{font-size:var(--orn-type-caption)}}
@@ -881,16 +874,13 @@ a:focus-visible{outline:2px solid var(--orn-focus);outline-offset:1px;border-rad
 #networkAlerts .alert-body:not(:has(.service-alert-row)){padding:10px 12px}
 @media(max-width:350px){#networkAlerts summary{gap:5px;padding:8px 9px}#networkAlerts .alert-body{padding:2px 9px}#networkAlerts .service-alert-row{grid-template-columns:34px minmax(0,1fr) max-content;gap:5px}#networkAlerts .service-alert-weather .rain-reading{font-size:14px;gap:3px}#networkAlerts .service-alert-weather .rain-weather-icon{width:21px;font-size:17px}#networkAlerts .service-alert-heading{font-size:12px}}
 </style>
-<style id="orn-house-ad-style">
-/* Keep the existing ad locations and 5:1 artwork, without cropping or extra labels. */
-#ornSponsor[data-orn-house-ad]{--orn-house-width:min(var(--orn-nav-w,100vw),450px,calc(100vw - 12px));width:var(--orn-house-width);height:auto;aspect-ratio:5/1;padding:0;border:0;background:transparent;border-radius:10px}
-.orn-inline-ad[data-orn-house-ad],#content .orn-uniform-ad[data-orn-house-ad],#panel:has(#historyResults) .orn-inline-ad[data-orn-house-ad]{padding:0;border:0;background:transparent;min-height:0;overflow:hidden}
-.orn-house-link{display:block;width:100%;max-width:450px;margin:0 auto;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;line-height:0;min-height:0;box-shadow:none}
-.orn-house-link:focus-visible{outline:2px solid #ffac6a;outline-offset:-3px}
-.orn-house-image{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:contain;border-radius:10px}
-body:has(#ornSponsor[data-orn-house-ad]:not([hidden])){padding-bottom:calc(32px + env(safe-area-inset-bottom,0px) + var(--orn-nav-h,64px) + 5px + min(90px,calc((100vw - 12px) / 5)) + var(--orn-nav-extra,0px))!important}
-</style>
 
+<style id="orn-adsense-production-style">
+.orn-inline-ad[hidden],.orn-inline-ad:has(ins[data-ad-status="unfilled"]){display:none!important}
+.orn-inline-ad,#content .orn-uniform-ad,#panel:has(#historyResults) .orn-inline-ad{box-sizing:border-box;width:100%;margin:12px 0!important;padding:9px 0;border:0;border-top:1px solid #30465d;border-bottom:1px solid #30465d;border-radius:0;background:transparent;overflow:visible;text-align:center;flex:none}
+.orn-inline-ad .orn-inline-ad-unit{display:block;width:100%;height:auto;min-height:50px}
+.orn-inline-ad-label{display:block;margin:0 0 7px;text-transform:none;color:#a9bacb;font-size:11px}
+</style>
 <style id="orn-alert-timeline-v2">
 #networkAlerts .service-alert-row{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px 0 8px;min-height:0}
 #networkAlerts .service-alert-content{display:grid;grid-template-columns:35px minmax(0,1fr) max-content;align-items:start;gap:6px;min-width:0}
@@ -924,7 +914,7 @@ body:has(#ornSponsor[data-orn-house-ad]:not([hidden])){padding-bottom:calc(32px 
         <img src="./ornicarlogo5.png" alt="Ornicar 5" class="startup-slide">
       </div>
     </div>
-  </div><header><div class="orn-header-brand"><img class="orn-header-logo" src="./ornicarlog.png" alt=""><span class="orn-header-word">Ornicar</span></div><button id="profileBtn" aria-label="Profil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5 19c1-6 13-6 14 0"/></svg></button></header><main><input id="search" placeholder="Rechercher une station…" list="stations" hidden><datalist id="stations"></datalist><div class="map-wrap"><div id="map"><canvas id="networkCanvas" tabindex="0" aria-label="Réseau STIB : faites glisser pour vous déplacer, utilisez la molette ou pincez pour zoomer"></canvas></div><div class="map-transport-filters" role="group" aria-label="Filtrer les stations par transport"><select id="mapLine" aria-label="Filtrer la carte par ligne"><option value="">Toutes les lignes</option></select><button type="button" data-mode="M" aria-pressed="true" aria-label="Métro" title="Métro"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15V5l5 6 5-6v10"/></svg></button><button type="button" data-mode="B" aria-pressed="true" aria-label="Bus" title="Bus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="3"/><path d="M4 10h12M6 17v2m8-2v2"/><circle cx="7" cy="14" r=".7"/><circle cx="13" cy="14" r=".7"/></svg></button><button type="button" data-mode="T" aria-pressed="true" aria-label="Tram" title="Tram"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="10" height="12" rx="3"/><path d="M5 10h10M8 16l-2 3m6-3 2 3M8 2h4"/><circle cx="8" cy="13" r=".6"/><circle cx="12" cy="13" r=".6"/></svg></button></div><details id="networkAlerts"><summary><svg class="ui-icon alert-rain" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1 1.8h16.4a1.2 1.2 0 0 0 1-1.8L12 3z"/><path d="M12 9v5m0 3v.2"/></svg><strong class="service-alert-heading">Alertes de service</strong><small class="service-alert-count" aria-live="polite">Chargement…</small><svg class="ui-icon alert-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="alert-body">Chargement des alertes…</div></details></div><aside id="ornSponsor" aria-label="Espace publicitaire" hidden><span class="orn-sponsor-placeholder">Espace publicitaire</span></aside></main><div id="networkPopup" hidden><button id="networkPopupClose" type="button" aria-label="Fermer" class="orn-close-icon"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="networkPopupContent"></div></div><nav><button data-view="info" class="active"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg>Accueil</button><button data-view="archive"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M13 16V7M18 16V4"/></svg>Archivage</button><button id="tripOpen" data-view="trip" aria-label="Calculer un itinéraire"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-8-8 18-2-8z"/></svg>Navigation</button><button data-view="history"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 7v5l3 2"/></svg>Historique</button><button class="primary" id="reportBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1 1.8h16.4a1.2 1.2 0 0 0 1-1.8L12 3z" stroke-linejoin="round"/><path d="M12 9v5m0 3v.2" stroke-linecap="round"/></svg><span style="color:#ffffff !important">Signaler</span></button></nav><footer id="ornLegalFooter" aria-label="Mentions légales"><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></footer><dialog id="verifyModal" aria-labelledby="verifyTitle"><h2 id="verifyTitle">Validation de votre contribution</h2><p id="verifyStatus" role="status" aria-live="polite"></p><div id="verifyWidget"></div><button id="verifyCancel" type="button">Annuler</button></dialog><dialog id="historyStatsDialog" aria-labelledby="historyStatTitle"><div class="history-stat-head"><div class="history-stat-heading"><span id="historyStatIcon"></span><h2 id="historyStatTitle">Statistiques</h2></div><button class="close orn-close-icon" type="button" id="historyStatsClose" aria-label="Fermer les statistiques"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="history-stat-scope"><span id="historyScopeIcon"></span><p id="historyStatScope"></p></div><div id="historyStatChart"><div id="historyStatContent"></div><aside class="orn-inline-ad" data-orn-ad="statistics" hidden></aside><div id="historyStatRecent"></div></div></dialog><dialog id="panel"><button class="close orn-close-icon" id="close" aria-label="Fermer" type="button"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="content"></div></dialog>
+  </div><header><div class="orn-header-brand"><img class="orn-header-logo" src="./ornicarlog.png" alt=""><span class="orn-header-word">Ornicar</span></div><button id="profileBtn" aria-label="Profil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5 19c1-6 13-6 14 0"/></svg></button></header><main><input id="search" placeholder="Rechercher une station…" list="stations" hidden><datalist id="stations"></datalist><div class="map-wrap"><div id="map"><canvas id="networkCanvas" tabindex="0" aria-label="Réseau STIB : faites glisser pour vous déplacer, utilisez la molette ou pincez pour zoomer"></canvas></div><div class="map-transport-filters" role="group" aria-label="Filtrer les stations par transport"><select id="mapLine" aria-label="Filtrer la carte par ligne"><option value="">Toutes les lignes</option></select><button type="button" data-mode="M" aria-pressed="true" aria-label="Métro" title="Métro"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15V5l5 6 5-6v10"/></svg></button><button type="button" data-mode="B" aria-pressed="true" aria-label="Bus" title="Bus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="3"/><path d="M4 10h12M6 17v2m8-2v2"/><circle cx="7" cy="14" r=".7"/><circle cx="13" cy="14" r=".7"/></svg></button><button type="button" data-mode="T" aria-pressed="true" aria-label="Tram" title="Tram"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="10" height="12" rx="3"/><path d="M5 10h10M8 16l-2 3m6-3 2 3M8 2h4"/><circle cx="8" cy="13" r=".6"/><circle cx="12" cy="13" r=".6"/></svg></button></div><details id="networkAlerts"><summary><svg class="ui-icon alert-rain" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1 1.8h16.4a1.2 1.2 0 0 0 1-1.8L12 3z"/><path d="M12 9v5m0 3v.2"/></svg><strong class="service-alert-heading">Alertes de service</strong><small class="service-alert-count" aria-live="polite">Chargement…</small><svg class="ui-icon alert-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="alert-body">Chargement des alertes…</div></details></div></main><div id="networkPopup" hidden><button id="networkPopupClose" type="button" aria-label="Fermer" class="orn-close-icon"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="networkPopupContent"></div></div><nav><button data-view="info" class="active"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg>Accueil</button><button data-view="archive"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M13 16V7M18 16V4"/></svg>Archivage</button><button id="tripOpen" data-view="trip" aria-label="Calculer un itinéraire"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-8-8 18-2-8z"/></svg>Navigation</button><button data-view="history"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 7v5l3 2"/></svg>Historique</button><button class="primary" id="reportBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1 1.8h16.4a1.2 1.2 0 0 0 1-1.8L12 3z" stroke-linejoin="round"/><path d="M12 9v5m0 3v.2" stroke-linecap="round"/></svg><span style="color:#ffffff !important">Signaler</span></button></nav><footer id="ornLegalFooter" aria-label="Mentions légales"><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></footer><dialog id="verifyModal" aria-labelledby="verifyTitle"><h2 id="verifyTitle">Validation de votre contribution</h2><p id="verifyStatus" role="status" aria-live="polite"></p><div id="verifyWidget"></div><button id="verifyCancel" type="button">Annuler</button></dialog><dialog id="historyStatsDialog" aria-labelledby="historyStatTitle"><div class="history-stat-head"><div class="history-stat-heading"><span id="historyStatIcon"></span><h2 id="historyStatTitle">Statistiques</h2></div><button class="close orn-close-icon" type="button" id="historyStatsClose" aria-label="Fermer les statistiques"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="history-stat-scope"><span id="historyScopeIcon"></span><p id="historyStatScope"></p></div><div id="historyStatChart"><div id="historyStatContent"></div><aside class="orn-inline-ad" data-orn-ad="statistics" hidden></aside><div id="historyStatRecent"></div></div></dialog><dialog id="panel"><button class="close orn-close-icon" id="close" aria-label="Fermer" type="button"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="content"></div></dialog>
 <script id="orn-legal-code">
 const ORN_PREF_KEY='ornicarPrivacyPreferencesV1';
 let ornPrivacyState={remember:false};
@@ -1443,11 +1433,11 @@ function distance(s){if(!userPosition)return Infinity;const rad=Math.PI/180, a=M
 // Synthetic service-quality demo, unrelated to fare inspections.
 const historicalRecords=[];
 function archiveView(){
- open(`<div class="history-filter-area archive-filter-area"><div class="history-query-wrap">${historyIcon('filter')}<input id="archiveSearch" type="search" placeholder="Rechercher une station" aria-label="Rechercher une station" autocomplete="off"><button type="button" class="orn-search-clear" aria-label="Effacer la recherche" aria-controls="archiveSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><section class="orn-group"><div class="section-head"><h3 class="orn-group-title">Stations à proximité</h3><button class="icon-action" id="archiveGps" aria-label="Activer ma localisation" title="Activer ma localisation"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div><div id="archiveNear"><small>Activez votre localisation pour afficher les trois stations les plus proches.</small></div></section><aside class="orn-inline-ad orn-uniform-ad" data-orn-ad="archive" aria-label="Espace publicitaire" hidden><span class="orn-inline-ad-placeholder">Espace publicitaire</span></aside><section class="orn-group"><h3 class="orn-group-title">Toutes les stations</h3><div id="archiveStations"></div></section>`);
+ open(`<div class="history-filter-area archive-filter-area"><div class="history-query-wrap">${historyIcon('filter')}<input id="archiveSearch" type="search" placeholder="Rechercher une station" aria-label="Rechercher une station" autocomplete="off"><button type="button" class="orn-search-clear" aria-label="Effacer la recherche" aria-controls="archiveSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><section class="orn-group"><div class="section-head"><h3 class="orn-group-title">Stations à proximité</h3><button class="icon-action" id="archiveGps" aria-label="Activer ma localisation" title="Activer ma localisation"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div><div id="archiveNear"><small>Activez votre localisation pour afficher les trois stations les plus proches.</small></div></section><aside class="orn-inline-ad orn-uniform-ad" data-orn-ad="archive" aria-label="Espace publicitaire" hidden></aside><section class="orn-group"><h3 class="orn-group-title">Toutes les stations</h3><div id="archiveStations"></div></section>`);
  const stations=[...rawStops].sort((a,b)=>a[0].localeCompare(b[0],'fr'));
- const render=()=>{const q=normalize($('archiveSearch').value);const matches=stations.filter(s=>normalize(s[0]).includes(q));$('archiveStations').innerHTML=matches.map(s=>manualWeatherRow(s)).join('')||'<small>Aucune station trouvée.</small>';};
+ const render=()=>{const q=normalize($('archiveSearch').value);const matches=stations.filter(s=>normalize(s[0]).includes(q));$('archiveStations').innerHTML=matches.map(s=>manualWeatherRow(s)).join('')||'<small>Aucune station trouvée.</small>';ornInlinePlacement('archive',matches.length>0);};
  const near=()=>{if(!userPosition||!$('archiveNear'))return;$('archiveNear').innerHTML=[...stations].sort((a,b)=>distance(a)-distance(b)).slice(0,3).map(s=>manualWeatherRow(s,true)).join('');};
- $('archiveSearch').oninput=render;render();ornInlinePlacement('archive',true);bindPositionButton($('archiveGps'),$('archiveNear'),near);refreshArchiveSummary();
+ $('archiveSearch').oninput=render;render();bindPositionButton($('archiveGps'),$('archiveNear'),near);refreshArchiveSummary();
 }
 
 const stationLineColors={"M1":["#B5378C","#FFFFFF"],"M2":["#ED6C23","#FFFFFF"],"T4":["#EA4F80","#000000"],"M5":["#F6A90B","#FFFFFF"],"M6":["#0066A3","#FFFFFF"],"T7":["#EFE048","#000000"],"T8":["#169FDB","#FFFFFF"],"T9":["#C44F97","#FFFFFF"],"T10":["#8F4199","#FFFFFF"],"B12":["#4C8B33","#FFFFFF"],"B13":["#91BEE7","#000000"],"B14":["#F29DC3","#000000"],"B17":["#E43C2E","#FFFFFF"],"T18":["#91BEE7","#000000"],"T19":["#E43C2E","#FFFFFF"],"B20":["#F3C300","#000000"],"B21":["#FFDC01","#000000"],"T25":["#A12944","#FFFFFF"],"B28":["#E43C2E","#FFFFFF"],"B29":["#ED7807","#FFFFFF"],"B34":["#F3C300","#000000"],"T35":["#336195","#FFFFFF"],"B36":["#91BEE7","#000000"],"B37":["#306196","#FFFFFF"],"B38":["#A67CB0","#FFFFFF"],"T39":["#E43C2E","#FFFFFF"],"B41":["#91BEE7","#000000"],"B42":["#4C8B33","#FFFFFF"],"B43":["#9B6018","#FFFFFF"],"T44":["#F3C300","#000000"],"B45":["#A67CB0","#FFFFFF"],"B46":["#E43C2E","#FFFFFF"],"B47":["#E43C2E","#FFFFFF"],"B48":["#ED7807","#FFFFFF"],"B49":["#306196","#FFFFFF"],"B50":["#B4BD10","#000000"],"T51":["#F3C300","#000000"],"B53":["#4C8B33","#FFFFFF"],"B54":["#E43C2E","#FFFFFF"],"T55":["#F3C300","#000000"],"B56":["#ED7807","#FFFFFF"],"B58":["#4C8B33","#FFFFFF"],"B59":["#9B6018","#FFFFFF"],"B60":["#F29DC3","#000000"],"B61":["#FFDC01","#000000"],"T62":["#F29DC3","#000000"],"B63":["#91BEE7","#000000"],"B64":["#E43C2E","#FFFFFF"],"B65":["#F3C300","#000000"],"B66":["#306196","#FFFFFF"],"B69":["#ED7807","#FFFFFF"],"B71":["#4C8B33","#FFFFFF"],"B72":["#F29DC3","#000000"],"B73":["#F29DC3","#000000"],"B74":["#A67CB0","#FFFFFF"],"B75":["#FFDC01","#000000"],"B76":["#FFDC01","#000000"],"B77":["#4C8B33","#FFFFFF"],"B78":["#A67CB0","#FFFFFF"],"B79":["#306196","#FFFFFF"],"B80":["#4C8B33","#FFFFFF"],"T81":["#4C8B33","#FFFFFF"],"T82":["#91BEE7","#000000"],"B83":["#B4BD10","#000000"],"B86":["#306196","#FFFFFF"],"B87":["#4C8B33","#FFFFFF"],"B88":["#A12944","#FFFFFF"],"B89":["#B4BD10","#000000"],"T92":["#E43C2E","#FFFFFF"],"T93":["#ED7807","#FFFFFF"],"B95":["#306196","#FFFFFF"],"B96":["#A12944","#FFFFFF"],"BM1":["#B5378C","#FFFFFF"],"BM5":["#F6A90B","#FFFFFF"],"BT7":["#EFE048","#000000"],"BT81":["#4C8B33","#FFFFFF"],"N04":["#C44F97","#FFFFFF"],"N05":["#A67CB0","#FFFFFF"],"N06":["#169FDB","#FFFFFF"],"N08":["#91BEE7","#000000"],"N09":["#C44F97","#FFFFFF"],"N10":["#C1D66B","#000000"],"N11":["#9B6018","#FFFFFF"],"N12":["#ED7807","#FFFFFF"],"N13":["#A12944","#FFFFFF"],"N16":["#74C095","#FFFFFF"],"N18":["#23A845","#FFFFFF"],"NAV":["#F3C300","#000000"]};
@@ -1461,7 +1451,7 @@ let historicalRows=null, historicalBusy=false, historicalUpdatedAt=null, histori
 const HISTORY_API='https://script.google.com/macros/s/AKfycbx8IjGmJ7KTSTg2Wbzv8QeQl0a4w7QXQyS73Z3rMaoKXqV_BdKVsWGke6HWk0p6DaAFEw/exec'; // Remplacer après redéploiement si nécessaire
 function historyIcon(kind){const paths={records:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',filter:'<path d="M3 5h18l-7 8v5l-4 2v-7z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h8"/>',chart:'<path d="M3 3v18h18M7 17v-4m4 4V9m4 8v-6m4 6V5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'};return '<svg class="history-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[kind]||paths.info)+'</svg>';}
 function historyStatusTime(value){if(!value)return '—';const t=new Date(value);return Number.isFinite(t.getTime())?new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(t):'—';}
-function historyView(station=""){open(`<div class="history-filter-area"><div class="history-query-wrap">${historyIcon('filter')}<input id="historyQuery" placeholder="Filtrer par nom de station" aria-label="Filtrer par nom de station" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="historySuggestions"><button type="button" class="orn-search-clear" aria-label="Effacer la recherche" aria-controls="historyQuery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="historySuggestions" role="listbox" hidden></div></div><div id="historySelected" aria-label="Stations sélectionnées" hidden></div><div id="historyStatus" role="status" aria-live="polite"><div class="history-meta-card">${historyIcon('records')}<div><span>Signalements à ce jour</span><strong id="historyCount">—</strong></div></div><div class="history-meta-card">${historyIcon('clock')}<div><span>Dernière mise à jour</span><strong id="historyUpdated">—</strong></div></div><small id="historyLoadMessage" hidden></small></div><aside class="orn-inline-ad orn-uniform-ad" data-orn-ad="history" aria-label="Espace publicitaire" hidden><span class="orn-inline-ad-placeholder">Espace publicitaire</span></aside><div id="historyResults" class="orn-group"><table class="history-grid"><thead><tr><th>Date</th><th>Heure</th><th>Station</th><th>Destination</th></tr></thead><tbody id="historyBody"></tbody></table></div><div id="historyStatActions" aria-label="Statistiques de l’historique"><button type="button" id="historyStatsDays" aria-label="Signalements à ce jour — par jour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 17v-2m4 2v-4m4 4v-3"/></svg><span>Par jour</span></button><button type="button" id="historyStatsHours" aria-label="Signalements à ce jour — par heure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m4 4V9m4 8v-6m4 6V5"/></svg><span>Par heure</span></button></div>`);ornInlinePlacement('history',true);historySelectedStations=[];if(station)historySelectedStations.push(String(station));$('historyQuery').value='';bindHistoryStationFilter();renderHistorySelection();$('historyStatsDays').onclick=()=>openHistoryStats('day');$('historyStatsHours').onclick=()=>openHistoryStats('hour');paintHistoricalRows();if(!historicalRows)loadHistoricalRows();}
+function historyView(station=""){open(`<div class="history-filter-area"><div class="history-query-wrap">${historyIcon('filter')}<input id="historyQuery" placeholder="Filtrer par nom de station" aria-label="Filtrer par nom de station" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="historySuggestions"><button type="button" class="orn-search-clear" aria-label="Effacer la recherche" aria-controls="historyQuery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="historySuggestions" role="listbox" hidden></div></div><div id="historySelected" aria-label="Stations sélectionnées" hidden></div><div id="historyStatus" role="status" aria-live="polite"><div class="history-meta-card">${historyIcon('records')}<div><span>Signalements à ce jour</span><strong id="historyCount">—</strong></div></div><div class="history-meta-card">${historyIcon('clock')}<div><span>Dernière mise à jour</span><strong id="historyUpdated">—</strong></div></div><small id="historyLoadMessage" hidden></small></div><aside class="orn-inline-ad orn-uniform-ad" data-orn-ad="history" aria-label="Espace publicitaire" hidden></aside><div id="historyResults" class="orn-group"><table class="history-grid"><thead><tr><th>Date</th><th>Heure</th><th>Station</th><th>Destination</th></tr></thead><tbody id="historyBody"></tbody></table></div><div id="historyStatActions" aria-label="Statistiques de l’historique"><button type="button" id="historyStatsDays" aria-label="Signalements à ce jour — par jour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 17v-2m4 2v-4m4 4v-3"/></svg><span>Par jour</span></button><button type="button" id="historyStatsHours" aria-label="Signalements à ce jour — par heure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m4 4V9m4 8v-6m4 6V5"/></svg><span>Par heure</span></button></div>`);ornInlinePlacement('history',false);historySelectedStations=[];if(station)historySelectedStations.push(String(station));$('historyQuery').value='';bindHistoryStationFilter();renderHistorySelection();$('historyStatsDays').onclick=()=>openHistoryStats('day');$('historyStatsHours').onclick=()=>openHistoryStats('hour');paintHistoricalRows();if(!historicalRows)loadHistoricalRows();}
 function updateHistoryMeta(count){if(!$('historyCount'))return;$('historyCount').textContent=historicalRows?new Intl.NumberFormat('fr-BE').format(count??filteredHistoricalRows($('historyQuery')?.value).length):'—';$('historyUpdated').textContent=historyStatusTime(historicalUpdatedAt);if(historicalUpdatedAt)$('historyUpdated').title=new Date(historicalUpdatedAt).toLocaleString('fr-BE',{timeZone:'Europe/Brussels'});const m=$('historyLoadMessage');m.hidden=!historicalLoadMessage;m.textContent=historicalLoadMessage;}
 function historyDateLabel(value){const text=String(value??'').trim();let m=text.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);if(m)return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+m[3].slice(-2);m=text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/);return m?m[3]+'/'+m[2]+'/'+m[1].slice(-2):text;}
 // The table and chart share the same search results; a full station name matches exactly.
@@ -1502,6 +1492,7 @@ function paintHistoricalRows(){
  if(historicalRows&&!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='history-empty-row';td.textContent='Aucun signalement trouvé.';tr.append(td);fragment.append(tr);}
  body.append(fragment);
  updateHistoryMeta(rows.length);
+ ornInlinePlacement('history',rows.length>0);
  if($('historyStatsDialog')?.open)drawHistoryStats();
 }
 // Convert display dates without browser-locale or daylight-saving ambiguity.
@@ -1592,9 +1583,8 @@ const preparedTripAdj=new Map(),preparedTripRev=new Map();
 for(const [u,v,l] of tripEdges){if(!preparedTripAdj.has(u))preparedTripAdj.set(u,[]);preparedTripAdj.get(u).push([v,l]);if(!preparedTripRev.has(v))preparedTripRev.set(v,[]);preparedTripRev.get(v).push([u,l]);}
 function tripView(destination="",departure=""){
  const opts=preparedTripOptions;
- open(`<div class="trip-fields" style="padding-top:16px"><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Stations à proximité</h3><div id="tripNear" aria-live="polite"></div></section><section class="orn-group trip-input-group"><label for="tripFrom">Station de départ</label><select id="tripFrom"><option value="">Sélectionner</option>${opts}</select><label for="tripTo">Station d’arrivée</label><select id="tripTo"><option value="">Sélectionner</option>${opts}</select></section><p id="tripError" role="status"></p><button class="primary" id="tripCalc">Calculer</button><aside class="orn-inline-ad orn-direct-ad" aria-label="Publicité — sponsor direct"><span class="orn-inline-ad-label">Publicité</span><span class="orn-inline-ad-placeholder">Emplacement sponsor réservé</span></aside></div>`);
+ open(`<div class="trip-fields" style="padding-top:16px"><section class="orn-group"><h3 class="orn-group-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Stations à proximité</h3><div id="tripNear" aria-live="polite"></div></section><section class="orn-group trip-input-group"><label for="tripFrom">Station de départ</label><select id="tripFrom"><option value="">Sélectionner</option>${opts}</select><label for="tripTo">Station d’arrivée</label><select id="tripTo"><option value="">Sélectionner</option>${opts}</select></section><p id="tripError" role="status"></p><button class="primary" id="tripCalc">Calculer</button></div>`);
  $('panel').classList.add('trip-panel');
- if(ORN_ADS.mode==='house')ornRenderHouseAd($('content').querySelector('.orn-direct-ad'),'tripForm');
  fitTripPicker('tripFrom');fitTripPicker('tripTo');if(departure){$('tripFrom').value=departure;$('tripFrom').dispatchEvent(new Event('change'));}if(destination){$('tripTo').value=destination;$('tripTo').dispatchEvent(new Event('change'));}
  const out=$('tripNear');
  const near=()=>{if(!out?.isConnected||!userPosition)return;out.innerHTML=[...rawStops].sort((a,b)=>distance(a)-distance(b)).slice(0,3).map(s=>`<button type="button" class="card station-row trip-near-choice" data-station="${esc(s[0])}"><span><div class="station-title-line"><strong>${esc(ornStationCase(s[0]))}</strong><small class="station-distance">${Math.round(distance(s))} m</small></div></span><span class="station-indicator">${rainIndicator(s[0])}</span></button>`).join('');out.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{$('tripFrom').value=btn.dataset.station;$('tripFrom').dispatchEvent(new Event('change'));out.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===btn))})};
@@ -1654,107 +1644,77 @@ refreshArchiveSummary();refreshRain();setInterval(()=>{refreshArchiveSummary();r
 function manualWeatherRow(s,near=false){return `<div class="card station-row archive-rain-row"><span class="station-title-line"><strong>${esc(ornStationCase(s[0]))}</strong>${near?`<small class="station-distance">${Math.round(distance(s))} m</small>`:''}</span><span class="station-indicator">${rainIndicator(s[0])}</span></div>`;}
 
 </script><script id="orn-advertising-code">
-/* Configuration AdSense : renseigner le véritable ca-pub-... et publier le message
-   européen Google Privacy & messaging avant de mettre googleCmpPublished à true.
-   Dans AdSense, activer uniquement le format Vignette (Auto ads).
-   Le bandeau sponsor fixe est indépendant d’AdSense : ne pas y placer d’unité Google. */
-// Mode bêta : passer à 'google' uniquement après validation AdSense et publication de la CMP.
-const ORN_ADS = Object.freeze({mode:'house',publisherId:'ca-pub-2962551725568191',googleCmpPublished:false,displaySlots:Object.freeze({archive:'8044807557',history:'8939086825',statistics:'8037068698',tripResult:'7001666113'})});
+/* Google AdSense production configuration.
+   Before enabling: confirm ornicar.online is approved in AdSense, the four
+   responsive Display units exist, ads.txt is authorised, and the certified
+   European regulations consent message is published in Privacy & messaging.
+   Set googleCmpPublished to true only after that verification.
+   Optional Auto ads: enable only Vignette in AdSense; keep Anchor and other
+   automatic formats disabled to avoid obstructing map, forms or navigation.
+   The Google CMP handles advertising consent independently of account storage. */
+const ORN_ADS = Object.freeze({mode:'google',publisherId:'ca-pub-2962551725568191',googleCmpPublished:false,displaySlots:Object.freeze({archive:'8044807557',history:'8939086825',statistics:'8037068698',tripResult:'7001666113'})});
 let ornAdsScriptStarted=false,ornAdsEntered=false,ornAdsWaiting=false,ornAdsReady=false;
 const ornInlineRequested=new Set();
 let ornInlineObserver=null;
-// Five original 5:1 banners, served only from this website. The starting offset
-// varies per page load; each placement remains stable during the visit.
-const ORN_HOUSE_ADS=Object.freeze(['ornicar-publicite-01.webp','ornicar-publicite-02.webp','ornicar-publicite-03.webp','ornicar-publicite-04.webp','ornicar-publicite-05.webp']);
-const ORN_HOUSE_KEYS=Object.freeze(['home','archive','history','statistics','tripResult','tripForm']);
-const ornHouseOffset=Math.floor(Math.random()*ORN_HOUSE_ADS.length);
-function ornRenderHouseAd(el,key){
- if(!el)return;
- const index=ORN_HOUSE_KEYS.indexOf(key);if(index<0)return;
- const src=key==='tripForm'?ORN_HOUSE_ADS[0]:ORN_HOUSE_ADS[(index+ornHouseOffset)%ORN_HOUSE_ADS.length];
- if(el.dataset.ornHouseAd===src&&el.querySelector('img.orn-house-image')){el.hidden=false;return;}
- const button=document.createElement('button');button.type='button';button.className='orn-house-link';button.setAttribute('aria-label','Publicité Ornicar — consulter la météo');
- const img=document.createElement('img');img.className='orn-house-image';img.width=900;img.height=180;img.alt='Ornicar — consulter la météo';img.decoding='async';
- img.addEventListener('error',()=>{if(el.dataset.ornHouseAd===src){el.hidden=true;delete el.dataset.ornHouseAd;el.replaceChildren();}},{once:true});
- button.addEventListener('click',()=>{const stats=document.getElementById('historyStatsDialog');if(stats?.open)stats.close();const archiveSearch=document.getElementById('archiveSearch');if(archiveSearch&&document.getElementById('panel')?.open){archiveSearch.focus();return;}document.querySelector('nav [data-view="archive"]')?.click();});
- button.append(img);el.replaceChildren(button);el.dataset.ornHouseAd=src;el.hidden=false;img.src=src;
-}
 function ornGoogleAdsConfigured(){
- return ORN_ADS.mode==='google'&&/^ca-pub-\d{16}$/.test(ORN_ADS.publisherId)&&ORN_ADS.googleCmpPublished===true;
+ return ORN_ADS.mode==='google'&&/^ca-pub-[0-9]{16}$/.test(ORN_ADS.publisherId)&&ORN_ADS.googleCmpPublished===true;
 }
 function ornLoadGoogleAds(){
  if(!ornAdsEntered||ornAdsScriptStarted||!ornGoogleAdsConfigured())return;
- // Do not load an ad while account, privacy or confirmation dialogs are open.
+ // No ad SDK while onboarding, consent preferences or verification are open.
  if(document.querySelector('dialog[open]')){
   if(!ornAdsWaiting){ornAdsWaiting=true;document.addEventListener('close',()=>{ornAdsWaiting=false;setTimeout(ornLoadGoogleAds,0);},{capture:true,once:true});}
   return;
  }
  ornAdsScriptStarted=true;
  const script=document.createElement('script');
- script.async=true;
- script.crossOrigin='anonymous';
+ script.async=true;script.crossOrigin='anonymous';
  script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ORN_ADS.publisherId);
  script.onload=()=>{ornAdsReady=true;document.querySelectorAll('.orn-inline-ad[data-eligible="true"]').forEach(el=>ornInlinePlacement(el.dataset.ornAd,true));};
- script.onerror=()=>console.warn('Ornicar : annonces Google indisponibles.');
+ script.onerror=()=>{ornAdsReady=false;document.querySelectorAll('.orn-inline-ad').forEach(el=>{el.hidden=true;ornInlineObserver?.unobserve(el);});console.warn('Ornicar : annonces Google indisponibles.');};
  document.head.appendChild(script);
 }
-// Each category can request one display ad per document, never on a data refresh,
-// repeat filter, or reopening of a destroyed dialog.
 function ornRequestInlineAd(el){
- const key=el.dataset.ornAd;
- const slot=ORN_ADS.displaySlots[key];
+ const key=el.dataset.ornAd,slot=ORN_ADS.displaySlots[key],dialog=el.closest('dialog[open]');
+ // One ad request per category and document; never refresh on new data.
  if(!ornAdsEntered||!ornAdsReady||!ornGoogleAdsConfigured()||!/^\d+$/.test(slot||'')||ornInlineRequested.has(key)||
- !el.isConnected||el.hidden||el.dataset.eligible!=='true'||el.getBoundingClientRect().width<200||!el.closest('dialog[open]'))return;
+ !el.isConnected||el.hidden||el.dataset.eligible!=='true'||el.getBoundingClientRect().width<200||!dialog||
+ [...document.querySelectorAll('dialog[open]')].some(d=>d!==dialog&&d.id!=='panel'))return;
  const label=document.createElement('span');label.className='orn-inline-ad-label';label.textContent='Publicité';
- const ins=document.createElement('ins');ins.className='adsbygoogle orn-inline-ad-unit';
+ const ins=document.createElement('ins');ins.className='adsbygoogle orn-inline-ad-unit';ins.style.display='block';
  ins.dataset.adClient=ORN_ADS.publisherId;ins.dataset.adSlot=slot;
+ ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='false';
  el.replaceChildren(label,ins);
-  const fillWatch=new MutationObserver(()=>{
-   if(ins.dataset.adStatus==='unfilled'){el.hidden=true;fillWatch.disconnect();}
-   else if(ins.dataset.adStatus==='filled')fillWatch.disconnect();
-  });
-  fillWatch.observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
+ const fillWatch=new MutationObserver(()=>{
+  if(ins.dataset.adStatus==='unfilled'){el.hidden=true;fillWatch.disconnect();}
+  else if(ins.dataset.adStatus==='filled')fillWatch.disconnect();
+ });
+ fillWatch.observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
  ornInlineRequested.add(key);el.dataset.requested='true';
  try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}
- catch(e){el.hidden=true;el.replaceChildren();console.warn('Ornicar : encart indisponible.');}
+ catch(e){fillWatch.disconnect();el.hidden=true;el.replaceChildren();console.warn('Ornicar : encart indisponible.');}
 }
 function ornInlinePlacement(key,eligible){
  const el=document.querySelector('.orn-inline-ad[data-orn-ad="'+key+'"]');if(!el)return;
  el.dataset.eligible=String(eligible);
- if(!eligible||!ornAdsEntered){
+ if(!eligible||!ornAdsEntered||!ornAdsReady||!ornGoogleAdsConfigured()||!/^\d+$/.test(ORN_ADS.displaySlots[key]||'')){
   if(el.dataset.requested==='true'){el.replaceChildren();delete el.dataset.requested;}
   el.hidden=true;ornInlineObserver?.unobserve(el);delete el.dataset.observed;return;
  }
- if(ORN_ADS.mode==='house'){ornRenderHouseAd(el,key);return;}
  if(el.dataset.requested==='true')return;
- if(ornInlineRequested.has(key)){el.hidden=true;return;}
- const slot=ORN_ADS.displaySlots[key];
- if(!ornGoogleAdsConfigured()||!/^\d+$/.test(slot||'')){
-  // Local preview, no external advertiser, no clicks, no tracking.
-  if(!el.firstChild){const p=document.createElement('span');p.className='orn-inline-ad-placeholder';p.textContent='Emplacement publicitaire réservé';el.append(p);}
-  el.hidden=false;return;
- }
+ if(ornInlineRequested.has(key)||!window.IntersectionObserver){el.hidden=true;return;}
  el.hidden=false;
- if(!el.firstChild){const p=document.createElement('span');p.className='orn-inline-ad-placeholder';p.textContent='Chargement de la publicité…';el.append(p);}
- if(!ornAdsReady)return;
- if(window.IntersectionObserver){
-  if(!ornInlineObserver)ornInlineObserver=new IntersectionObserver(entries=>{
-   for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>=0.5){ornRequestInlineAd(entry.target);if(ornInlineRequested.has(entry.target.dataset.ornAd))ornInlineObserver.unobserve(entry.target);}}
-  },{threshold:0.5});
-  // Refreshes must not re-observe an already observed placement.
-  if(el.dataset.observed!=='true'){el.dataset.observed='true';ornInlineObserver.observe(el);}
- }else{
-  // Fail closed on browsers without visibility observation.
-  el.hidden=true;
- }
+ if(!ornInlineObserver)ornInlineObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.5){ornRequestInlineAd(entry.target);if(ornInlineRequested.has(entry.target.dataset.ornAd))ornInlineObserver.unobserve(entry.target);}
+  }
+ },{threshold:0.5});
+ // A reserved minimum size makes the visibility observer work without showing a fake ad.
+ if(!el.firstChild){const pending=document.createElement('div');pending.setAttribute('aria-hidden','true');pending.style.minHeight='50px';el.append(pending);}
+ if(el.dataset.observed!=='true'){el.dataset.observed='true';ornInlineObserver.observe(el);}
 }
 function ornEnterPlatform(){
- if(!ornAdsEntered){
-  ornAdsEntered=true;
-  try{sessionStorage.setItem('ornicarAdsEntry','1');}catch(e){}
-   const sponsor=document.getElementById('ornSponsor');
-   if(sponsor){if(ORN_ADS.mode==='house')ornRenderHouseAd(sponsor,'home');else sponsor.hidden=false;}
- }
+ if(!ornAdsEntered){ornAdsEntered=true;try{sessionStorage.setItem('ornicarAdsEntry','1');}catch(e){}}
  setTimeout(ornLoadGoogleAds,0);
 }
 </script><script>window.addEventListener("load",async()=>{await startupFinished;await promptOrnPrivacy();const restored=await restoreAuth();if(restored){ornEnterPlatform();return;}let seen=false;try{seen=!!sessionStorage.getItem("ornicarWelcomeSeen");sessionStorage.setItem("ornicarWelcomeSeen","1");}catch(e){}let entered=false;try{entered=sessionStorage.getItem("ornicarAdsEntry")==="1";}catch(e){}if(!seen||!entered)startupFinished.then(()=>{if(!activeAuth()&&!document.getElementById("panel").open)profileView();});else ornEnterPlatform();});</script><script>
