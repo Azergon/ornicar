@@ -939,6 +939,15 @@ button.orn-close-icon .orn-close-glyph,#networkPopup>#networkPopupClose .orn-clo
 #verifyWidget[hidden]{display:none!important}
 #verifyWidget>div{flex:0 0 auto;max-width:100%;margin-inline:auto}
 #verifyWidget iframe{display:block;max-width:none!important;flex:none}
+</style><style id="orn-profile-smooth">
+/* Keep the main profile control exactly centered in the existing header. */
+body>header>#profileBtn{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;background:transparent;color:#fff;flex:none}
+body>header>#profileBtn svg.ui-icon{display:block;width:36px;height:36px;flex:none;stroke-width:1.7}
+body>header .orn-header-brand{max-width:calc(100% - 120px)}
+/* Animate only the drawer transform; avoid costly blur over the interactive map. */
+#ornProfileDrawer[open]{animation:ornDrawerRight .22s cubic-bezier(.22,.75,.22,1);will-change:transform}
+#ornProfileDrawer::backdrop{background:#071526a6;backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){#ornProfileDrawer[open]{animation:none;will-change:auto}}
 </style></head><body><div class="startup-splash" id="startupSplash" aria-hidden="true">
     <div class="startup-splash-card">
       <div class="startup-slides" id="startupSlides">
@@ -1302,23 +1311,50 @@ function renderProfileCard(a){
  const badges=ornBadges.map((b,i)=>({icon:b[0],name:b[1],description:b[2],earned:a.badges?.[i]===true}));
  return `<button class="orn-drawer-close orn-close-icon" type="button" aria-label="Fermer le profil"><svg class="orn-close-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="orn-drawer-inner"><div class="orn-drawer-top"><div class="orn-profile-identity"><h2>${esc(a.pseudo)}</h2></div></div><section class="orn-grade-card" aria-label="Grade ${grade} sur 5"><div class="orn-grade-line"><div class="orn-grade-medal" aria-hidden="true">${['🌱','◆','✦','🏅','🏆'][grade-1]}</div><div><small>Grade ${grade} / 5</small><h3>${ornGrades[grade-1]}</h3></div></div><div class="orn-grade-track" aria-hidden="true">${ornGrades.map((_,i)=>`<i class="${i<grade?'earned':''}"></i>`).join('')}</div></section><section class="orn-badge-section" aria-label="Badges"><div class="orn-badge-heading"><h3>Mes badges</h3><span>${badges.filter(b=>b.earned).length} / 9</span></div><div class="orn-badge-grid">${badges.map(b=>`<div class="orn-badge ${b.earned?'earned':'locked'}" title="${esc(b.description)}" aria-label="${esc(b.name+' — '+b.description+' — '+(b.earned?'Obtenu':'À obtenir'))}"><span class="orn-badge-art">${b.icon}</span><strong>${esc(b.name)}</strong><small>${esc(b.description)}</small><span class="orn-badge-state">${b.earned?'✓ Obtenu':'À obtenir'}</span></div>`).join('')}</div></section><div class="orn-drawer-footer"><button class="orn-auth-button" id="logoutUser" type="button">Se déconnecter</button><a href="mailto:ornicar.support@gmail.com">Contacter le support</a><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div></div>`;
 }
-async function showProfileDrawer(){
- if(!activeAuth()&&!await restoreAuth()){profileView();return;}
+// Read profile changes in the background without delaying the drawer or repainting it unnecessarily.
+let profileDrawerRefresh=null;
+function refreshProfileDrawer(d){
+ if(!activeAuth())return Promise.resolve();
  const token=authSession.token,generation=authGeneration;
- // Re-read the user's own level/badges so moderator changes appear on every opening.
- try{
-  const j=await authRequest('session',{sessionToken:token});
-  if(generation!==authGeneration||authSession?.token!==token)return;
-  authSession={...authSession,pseudo:j.pseudo,level:j.level,badges:j.badges,joinedAt:j.joinedAt};
- }catch(e){
-  if(generation!==authGeneration||authSession?.token!==token)return;
-  if(/Session expirée|Identification requise/.test(String(e.message))){authSession=null;profile=null;if(await restoreAuth()){showProfileDrawer();return;}profileView();return;}
- }
- if(!authSession)return;
+ if(profileDrawerRefresh?.token===token&&profileDrawerRefresh.generation===generation)return profileDrawerRefresh.promise;
+ const run={token,generation,promise:null};profileDrawerRefresh=run;
+ run.promise=(async()=>{
+  try{
+   const j=await authRequest('session',{sessionToken:token});
+   if(generation!==authGeneration||authSession?.token!==token)return;
+   const before=authSession;
+   authSession={...before,pseudo:j.pseudo,level:j.level,badges:j.badges,joinedAt:j.joinedAt};
+   if(!d.open)return;
+   if(before.pseudo===authSession.pseudo&&before.level===authSession.level&&JSON.stringify(before.badges)===JSON.stringify(authSession.badges))return;
+   const template=document.createElement('template');template.innerHTML=renderProfileCard(authSession);
+   for(const selector of ['.orn-profile-identity h2','.orn-grade-card','.orn-badge-section']){
+    const current=d.querySelector(selector),next=template.content.querySelector(selector);
+    if(current&&next)current.replaceWith(next);
+   }
+  }catch(e){
+   if(generation!==authGeneration||authSession?.token!==token)return;
+   if(/Session expirée|Identification requise|Compte non approuvé/.test(String(e.message))){
+    const wasOpen=d.open;authSession=null;profile=null;if(wasOpen)d.close();
+    if(wasOpen){
+     const restored=await restoreAuth();
+     // Do not steal focus if the user has opened another dialog in the meantime.
+     if(generation!==authGeneration||document.querySelector('dialog[open]'))return;
+     if(restored)showProfileDrawer(false);else profileView('login');
+    }
+   }
+   // Temporary network errors leave a still-valid local session and its cached profile intact.
+  }finally{if(profileDrawerRefresh===run)profileDrawerRefresh=null;}
+ })();
+ return run.promise;
+}
+async function showProfileDrawer(refresh=true){
+ if(!activeAuth()&&!await restoreAuth()){profileView('login');return;}
+ if(!activeAuth())return;
  let d=$('ornProfileDrawer');
  if(!d){d=document.createElement('dialog');d.id='ornProfileDrawer';d.setAttribute('aria-label','Mon profil');document.body.append(d);
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
  }
+ if(d.open)return;
  d.innerHTML=renderProfileCard(authSession);
  d.querySelector('.orn-drawer-close').onclick=()=>d.close();
  $('logoutUser').onclick=async()=>{
@@ -1327,7 +1363,9 @@ async function showProfileDrawer(){
   if(token)try{await authRequest('logout',{sessionToken:token});}catch(e){console.warn('Révocation serveur non confirmée');showTimedConfirmation('Déconnecté de cet appareil','La déconnexion locale est effectuée, mais la révocation serveur n’a pas pu être confirmée.');return;}
   profileView();
  };
- if($('panel').open)$('panel').close();if(!d.open)d.showModal();
+ if($('panel').open)$('panel').close();d.showModal();
+ // The authenticated drawer is visible before a network request is awaited.
+ if(refresh)refreshProfileDrawer(d);
 }
 function showTimedConfirmation(title,message){
  let d=$('ornTimedConfirmation');
@@ -1404,8 +1442,10 @@ function startAuthVerification({register,pseudo,pin,wanted,button}){
  loadOrnTurnstile();
  if(window.turnstile)mount();else{let attempts=0;run.timer=setInterval(()=>{if(!current()){clearInterval(run.timer);run.timer=null;}else if(window.turnstile){clearInterval(run.timer);run.timer=null;mount();}else if(++attempts>=40)fail('La vérification est indisponible. Veuillez réessayer.');},250);}
 }
-async function profileView(mode='home'){clearAuthWidget();
- if(mode!=='register'&&mode!=='login'&&!activeAuth())await restoreAuth();
+async function profileView(mode='home'){
+ if(activeAuth()){clearAuthWidget();if(!ornAdsEntered)ornEnterPlatform();showProfileDrawer();return;}
+ clearAuthWidget();
+ if(mode!=='register'&&mode!=='login')await restoreAuth();
  if(activeAuth()){ornEnterPlatform();showProfileDrawer();return;}
  if(mode!=='register'&&mode!=='login'){open(`<div class="login-shell orn-auth-home"><div class="login-mark"><img class="orn-auth-logo" src="./ornicarlog.png" alt=""><span class="orn-welcome-word">Ornicar</span></div><div class="orn-auth-home-actions"><button class="orn-auth-button primary" id="registerUser" type="button"><svg class="orn-auth-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20v-1.6c0-3.1 2.8-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M18 7v7m-3.5-3.5h7"/></svg><span>S’inscrire</span><svg class="orn-auth-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="orn-auth-button" id="identifyUser" type="button"><svg class="orn-auth-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6M3 12h12m-5-5 5 5-5 5"/></svg><span>S’identifier</span><svg class="orn-auth-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><a id="guestLogin" class="orn-guest-link" href="#">Continuer sans compte</a><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div>`);$('registerUser').onclick=()=>profileView('register');$('identifyUser').onclick=()=>profileView('login');$('guestLogin').onclick=e=>{e.preventDefault();$('panel').close();ornEnterPlatform();};return;}
  const register=mode==='register';open(`<div class="login-shell"><div class="login-mark"><img class="orn-auth-logo" src="./ornicarlog.png" alt="Ornicar"></div><h2>${register?'Inscription':'Identification'}</h2><form id="ornAuthForm" novalidate><label for="ornPseudo">Pseudo</label><input id="ornPseudo" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_\\-]{4,20}" autocomplete="username" placeholder="Votre pseudo"><label for="ornPin">Code PIN personnel</label><input id="ornPin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" required autocomplete="${register?'new-password':'current-password'}" placeholder="6 à 12 chiffres">${register?'<label class="orn-legal-check"><input id="ornTermsAccept" type="checkbox" required> <span>J’accepte les conditions d’utilisation et reconnais avoir pris connaissance de la politique de confidentialité.</span></label>':'<label class="orn-legal-check"><input id="ornRememberLogin" type="checkbox" '+(ornRememberAllowed()?'checked':'')+'> <span>Mémoriser ma connexion sur cet appareil (facultatif)</span></label>'}<button class="orn-auth-button primary" type="submit">${register?'Envoyer la demande':'Valider'}</button></form><button class="orn-auth-button" id="authBack" type="button">Retour</button><div class="orn-legal-links"><button type="button" data-orn-legal="terms">Mentions légales</button></div></div>`);$('authBack').onclick=()=>profileView();$('ornAuthForm').onsubmit=e=>{
@@ -1417,7 +1457,7 @@ async function profileView(mode='home'){clearAuthWidget();
  startAuthVerification({register,pseudo,pin,wanted:!register&&!!$('ornRememberLogin')?.checked,button});
 };
 }
-$('profileBtn').onclick=profileView;const contributionDirections=GTFS_DIRECTIONS;
+$('profileBtn').onclick=()=>profileView();const contributionDirections=GTFS_DIRECTIONS;
 
 
 let verificationWidget=null;
