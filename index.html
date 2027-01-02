@@ -1770,23 +1770,22 @@ function alertState(a,now){
  return {state:'active',remaining,ratio:remaining/ORN_ALERT_DURATION,label:minutes+' min '+ss+' s'};
 }
 function latestServiceAlerts(d){
- // The new server contract returns every public alert registered today in Brussels.
- // It preserves sheet insertion order (new records are inserted at row 2).
- const daily=Array.isArray(d.dailyAlerts),recent=Array.isArray(d.recentAlerts),source=daily?d.dailyAlerts:recent?d.recentAlerts:d.alerts;
- if(!Array.isArray(source))throw Error('Réponse invalide');
+ const daily=Array.isArray(d.dailyAlerts);
+ const feeds=[d.dailyAlerts,d.recentAlerts,d.alerts].filter(Array.isArray);
+ if(!feeds.length)throw Error('Réponse invalide');
  const seen=new Set(),rows=[];
- for(const a of source){
+ for(const source of feeds)for(const a of source){
   if(!a||typeof a!=='object'||Array.isArray(a))continue;
   const status=approvedServiceStatus(a),start=alertStart(a);
-  const active=['VALIDE','EN_COURS'].includes(status)||(!daily&&!recent&&status==='');
+  const active=['VALIDE','EN_COURS'].includes(status)||(source===d.alerts&&status==='');
   const ended=['NON','EXPIRED','TERMINE','TERMINEE','CLOSED'].includes(status);
-  if(!active&&!(ended&&(daily||recent||start!==null||alertDeadline(a)!==null)))continue;
+  if(!active&&!(ended&&(source===d.dailyAlerts||source===d.recentAlerts||start!==null||alertDeadline(a)!==null)))continue;
   const ref=String(a.ref??a.id??'').trim();
-  if(ref&&seen.has(ref))continue;
-  if(ref)seen.add(ref);
+  const key=ref?'ref:'+ref:JSON.stringify([a.station,a.destination,a.date,a.heure,start,a.categorie??a.category]);
+  if(seen.has(key))continue;
+  seen.add(key);
   rows.push(a);
  }
- // Never sort by validation date: it is not the registration order.
  return {rows,complete:daily};
 }
 function serviceAlertCard(a){
